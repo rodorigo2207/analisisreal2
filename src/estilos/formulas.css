@@ -1,0 +1,38 @@
+/* ---------- Fórmulas ---------- */
+.m { white-space: nowrap; }
+.bloque { display: block; text-align: center; text-wrap: balance; margin: .55em 0; line-height: 1.5; }
+.trozo { white-space: nowrap; }
+.e1 { margin-left: .13em; } .e2 { margin-left: .2em; } .e3 { margin-left: .27em; }
+.e5 { padding-left: .8em; } .e6 { padding-left: 1.5em; }
+
+sub, sup, .dos { font-size: .68em; line-height: 0; }
+sub, sup { position: relative; vertical-align: baseline; }
+sub { top: .38em; margin-right: .1em; } sup { top: -.62em; margin: 0 .06em; }
+.dos { display: inline-grid; vertical-align: middle; line-height: 1; margin-left: .06em; row-gap: .1em; }
+.dos.lado { row-gap: 1.35em; margin-left: -.05em; }
+.dos.lado > :first-child { margin-left: .3em; } .dos.lado > :last-child { margin-left: -.25em; }
+
+.fr { display: inline-grid; grid-template-rows: 1fr 1fr; vertical-align: middle; text-align: center; line-height: 1.24; font-size: .9em; margin: 0 .1em; }
+.fr > :first-child { align-self: end; border-bottom: .075em solid; padding: 0 .12em .02em; }
+.fr > :last-child { padding: .06em .12em 0; }
+.fr .fr { font-size: .82em; }
+
+.lim { display: inline-grid; justify-items: center; line-height: 1.1; }
+.lim > :last-child { font-size: .64em; line-height: 1; margin-top: -.12em; }
+.suma { display: inline-grid; grid-template-rows: 1fr auto 1fr; justify-items: center; vertical-align: middle; line-height: 1.12; margin: 0 .06em; }
+.suma > :nth-child(2) { position: relative; top: -.05em; line-height: 1.24; }
+.suma > :first-child, .suma > :last-child { font-size: .6em; line-height: 1.05; }
+.integral { display: inline-block; line-height: 1; }
+
+.alto { position: relative; display: inline-block; padding: 0 .34em; }
+.alto > svg { position: absolute; top: 4%; height: 92%; width: .24em; overflow: visible; }
+.alto > .izq { left: .05em; } .alto > .der { right: .05em; }
+.alto > svg path { fill: none; stroke: currentColor; stroke-width: .075em; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.raya { border-top: .07em solid; padding-top: .02em; }
+.desconocido { color: #d11; }
+.grande { display: inline-block; font-size: 1.45em; line-height: 1; }
+.raiz { position: relative; display: inline-block; padding-left: .62em; }
+.raiz > span { border-top: .075em solid; padding: .06em .08em 0 .04em; }
+.raiz > svg { position: absolute; left: .04em; top: .1em; bottom: 0; width: .6em; height: calc(100% - .12em); overflow: visible; }
+.raiz > svg path { fill: none; stroke: currentColor; stroke-width: .075em; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.raya:has(.raya) { padding-top: .17em; }

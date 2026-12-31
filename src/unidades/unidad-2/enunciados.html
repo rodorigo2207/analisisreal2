@@ -1,0 +1,774 @@
+<!-- ==================================================================
+     CONTENIDO
+     Cada <article> es un enunciado:
+       .corto     lo que se lee en el mapa; *entre asteriscos* va resaltado
+       .completo  lo que se abre al pulsarlo, tal como está en el .tex
+     Las fórmulas van en LaTeX: $...$ en el texto y \[...\] centradas.
+     Dentro de HTML, el signo < se escribe &lt;
+     ================================================================== -->
+<h1>Capítulo 3. Funciones reales de $n$ variables</h1>
+  <section data-seccion="3.1">
+    <h2>Derivadas parciales</h2>
+
+    <article id="parcial" data-tipo="definicion" data-pagina="55">
+      <h3>Derivada parcial</h3>
+      <p class="corto">*Derivada parcial:* $\frac{\partial f}{\partial x_i}(a)=\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t}$</p>
+      <div class="completo">
+Sea $f\colon U\to\R$ una función definida en el abierto $U\subset\R^n$. Para cada $i=1,\dots,n$, la $i$-ésima derivada parcial de $f$ en el punto $a=(a_1,\dots,a_n)\in U$ es el número
+\[
+  \frac{\partial f}{\partial x_i}(a)=\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t}=\lim_{t\to0}\frac{f(a_1,\dots,a_i+t,\dots,a_n)-f(a)}{t},
+\]
+si este límite existe. Para $n=2$ y $n=3$ se escribe $\partial f/\partial x$, $\partial f/\partial y$ y $\partial f/\partial z$.
+      </div>
+    </article>
+
+    <article id="parcial-camino" data-tipo="propiedad" data-pagina="55">
+      <h3>Derivada parcial como derivada de una variable</h3>
+      <p class="corto">Con $\lambda(t)=a+te_i$: $\frac{\partial f}{\partial x_i}(a)=(f\circ\lambda)'(0)$</p>
+      <div class="completo">
+Si $\lambda\colon (-\delta,\delta)\to U$ es el camino rectilíneo $\lambda(t)=a+te_i$, entonces
+\[
+  \frac{\partial f}{\partial x_i}(a)=(f\circ\lambda)'(0).
+\]
+      </div>
+    </article>
+
+    <article id="parcial-continuidad" data-tipo="propiedad" data-pagina="56">
+      <h3>Derivadas parciales y continuidad</h3>
+      <p class="corto">Tener las $n$ parciales en $a$ no asegura continuidad: solo en los segmentos paralelos a los ejes</p>
+      <div class="completo">
+La existencia de las $n$ derivadas parciales de $f$ en $a$ no asegura la continuidad de $f$ en $a$. Solo implica que es continua en $a$ la restricción de $f$ a cada uno de los $n$ segmentos paralelos a los ejes que se cortan en $a$.
+      </div>
+    </article>
+
+    <article id="parcial-signo" data-tipo="propiedad" data-pagina="56">
+      <h3>Signo de la derivada parcial</h3>
+      <p class="corto">$\frac{\partial f}{\partial x_i}&gt;0$ en $[a-\delta e_i,\,a+\delta e_i]$ $\Rightarrow$ $f$ crece en ese segmento</p>
+      <div class="completo">
+Si $\partial f/\partial x_i$ existe y es positiva en todos los puntos del segmento $[a-\delta e_i,a+\delta e_i]$, entonces $f$ es creciente a lo largo de ese segmento:
+\[
+  s&lt;t\ \Rightarrow\ f(a+se_i)&lt;f(a+te_i),\qquad |s|\leq\delta,\ |t|\leq\delta.
+\]
+      </div>
+    </article>
+
+    <article id="parcial-aplicacion" data-tipo="definicion" data-pagina="56">
+      <h3>Derivada parcial de una aplicación</h3>
+      <p class="corto">*De una aplicación:* $\frac{\partial f}{\partial x_i}(a)=\left(\frac{\partial f_1}{\partial x_i}(a),\dots,\frac{\partial f_n}{\partial x_i}(a)\right)$</p>
+      <div class="completo">
+Sean $f\colon U\to\R^n$, con $U\subset\R^m$ abierto, y $a\in U$. Para cada $i=1,\dots,m$ se define
+\[
+  \frac{\partial f}{\partial x_i}(a)=\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t},
+\]
+que es un vector de $\R^n$. Si $f=(f_1,\dots,f_n)$, entonces
+\[
+  \frac{\partial f}{\partial x_i}(a)=\left(\frac{\partial f_1}{\partial x_i}(a),\dots,\frac{\partial f_n}{\partial x_i}(a)\right).
+\]
+      </div>
+    </article>
+  </section>
+  <section data-seccion="3.2">
+    <h2>Funciones de clase $C^1$</h2>
+
+    <article id="clase-c1" data-tipo="definicion" data-pagina="57">
+      <h3>Función de clase $C^1$</h3>
+      <p class="corto">*$f\in C^1$:* las $\frac{\partial f}{\partial x_1},\dots,\frac{\partial f}{\partial x_n}$ existen y son continuas en $U$</p>
+      <div class="completo">
+Una función $f\colon U\to\R$, definida en el abierto $U\subset\R^n$, es de clase $C^1$ cuando posee las $n$ derivadas parciales en todos los puntos de $U$ y las funciones
+\[
+  \frac{\partial f}{\partial x_1},\dots,\frac{\partial f}{\partial x_n}\colon U\to\R
+\]
+son continuas en $U$. Se escribe $f\in C^1$.
+      </div>
+    </article>
+
+    <article id="aplicacion-c1" data-tipo="definicion" data-pagina="57">
+      <h3>Aplicación de clase $C^1$</h3>
+      <p class="corto">*Aplicación $f\in C^1$:* cada coordenada $f_1,\dots,f_n\in C^1$</p>
+      <div class="completo">
+Una aplicación $f\colon U\to\R^n$, definida en el abierto $U\subset\R^m$, es de clase $C^1$ cuando cada una de sus funciones coordenadas $f_1,\dots,f_n\colon U\to\R$ es de clase $C^1$.
+      </div>
+    </article>
+
+    <article id="diferenciable" data-tipo="definicion" data-pagina="57">
+      <h3>Función diferenciable</h3>
+      <p class="corto">*Diferenciable en $a$:*\\ $f(a+v)-f(a)=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(a)\cdot\alpha_i+r(v)$,\\ con $\lim_{v\to0}\frac{r(v)}{|v|}=0$</p>
+      <div class="completo">
+Una función $f\colon U\to\R$, definida en el abierto $U\subset\R^n$, es diferenciable en el punto $a\in U$ cuando cumple las siguientes condiciones:
+\begin{enumerate}[label=(\arabic*)]
+  \item Existen las derivadas parciales $\dfrac{\partial f}{\partial x_1}(a),\dots,\dfrac{\partial f}{\partial x_n}(a)$.
+  \item Para todo $v=(\alpha_1,\dots,\alpha_n)$ tal que $a+v\in U$ se tiene
+  \[
+    f(a+v)-f(a)=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(a)\cdot\alpha_i+r(v),\qquad\text{donde}\quad \lim_{v\to0}\frac{r(v)}{|v|}=0.
+  \]
+\end{enumerate}
+$f$ es diferenciable cuando es diferenciable en todos los puntos de $U$.
+      </div>
+    </article>
+
+    <article id="dif-continua" data-tipo="propiedad" data-pagina="57">
+      <h3>Diferenciable implica continua</h3>
+      <p class="corto">Diferenciable en $a$ $\Rightarrow$ continua en $a$</p>
+      <div class="completo">
+Toda función diferenciable en el punto $a$ es continua en ese punto.
+      </div>
+    </article>
+
+    <article id="dif-una-variable" data-tipo="propiedad" data-pagina="58">
+      <h3>El caso de una variable</h3>
+      <p class="corto">Si $n=1$: diferenciable $\Leftrightarrow$ posee derivada</p>
+      <div class="completo">
+Si $n=1$, $f\colon U\to\R$ es diferenciable en $a$ si, y solo si, posee derivada en $a$.
+      </div>
+    </article>
+
+    <article id="teorema-3-1" data-tipo="teorema" data-numero="1" data-pagina="58">
+      <h3></h3>
+      <p class="corto">$f\in C^1$ $\Rightarrow$ $f$ diferenciable</p>
+      <div class="completo">
+Toda función $f\colon U\to\R$ de clase $C^1$ es diferenciable.
+      </div>
+    </article>
+
+    <article id="corolario-3-1" data-tipo="corolario" data-numero="1" data-pagina="59">
+      <h3></h3>
+      <p class="corto">$f\in C^1$ $\Rightarrow$ $f$ continua</p>
+      <div class="completo">
+Toda función de clase $C^1$ es continua.
+      </div>
+    </article>
+
+    <article id="dif-otra-forma" data-tipo="propiedad" data-pagina="59">
+      <h3>Otra forma de la diferenciabilidad</h3>
+      <p class="corto">Otra forma: $r(v)=\rho(v)|v|$, con $\lim_{v\to0}\rho(v)=0$</p>
+      <div class="completo">
+Si $\rho(v)=r(v)/|v|$, la diferenciabilidad de $f$ en $a$ se expresa como
+\[
+  f(a+v)-f(a)=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(a)\cdot\alpha_i+\rho(v)|v|,\qquad\text{con}\quad \lim_{v\to0}\rho(v)=0.
+\]
+      </div>
+    </article>
+
+    <article id="teorema-3-2" data-tipo="teorema" data-numero="2" data-pagina="59">
+      <h3>Regla de la Cadena</h3>
+      <p class="corto">Si $g$ es diferenciable en $f(a)$:\\ $\frac{\partial(g\circ f)}{\partial x_i}=\sum_{k=1}^{n}\frac{\partial g}{\partial y_k}\cdot\frac{\partial f_k}{\partial x_i}$\\ $f,g\in C^1$ $\Rightarrow$ $g\circ f\in C^1$</p>
+      <div class="completo">
+Sean $U\subset\R^m$ y $V\subset\R^n$ abiertos, $f\colon U\to V$ una aplicación cuyas funciones coordenadas $f_1,\dots,f_n$ poseen derivadas parciales en el punto $a\in U$, y $g\colon V\to\R$ una función diferenciable en el punto $b=f(a)$. Entonces $g\circ f\colon U\to\R$ posee derivadas parciales en el punto $a$ y vale
+\[
+  \frac{\partial(g\circ f)}{\partial x_i}=\sum_{k=1}^{n}\frac{\partial g}{\partial y_k}\cdot\frac{\partial f_k}{\partial x_i},\qquad i=1,\dots,m,
+\]
+donde las derivadas parciales relativas a las $x_i$ se calculan en el punto $a$ y las relativas a las $y_k$ en el punto $b=f(a)$. Además, si $f$ y $g$ son ambas de clase $C^1$, entonces $g\circ f\in C^1$.
+      </div>
+    </article>
+
+    <article id="cadena-diferenciable" data-tipo="observacion" data-pagina="59">
+      <h3></h3>
+      <p class="corto">$f$ y $g$ diferenciables $\Rightarrow$ $g\circ f$ diferenciable</p>
+      <div class="completo">
+Más generalmente, si $f$ y $g$ son diferenciables, entonces $g\circ f$ es diferenciable (se prueba en el capítulo 5).
+      </div>
+    </article>
+
+    <article id="gradiente" data-tipo="definicion" data-pagina="60">
+      <h3>Gradiente</h3>
+      <p class="corto">*Gradiente:* $\grad f(a)=\left(\frac{\partial f}{\partial x_1}(a),\dots,\frac{\partial f}{\partial x_n}(a)\right)$</p>
+      <div class="completo">
+El gradiente de una función diferenciable $f\colon U\to\R$ en el punto $a\in U$ es el vector
+\[
+  \grad f(a)=\left(\frac{\partial f}{\partial x_1}(a),\dots,\frac{\partial f}{\partial x_n}(a)\right).
+\]
+      </div>
+    </article>
+
+    <article id="direccional" data-tipo="definicion" data-pagina="60">
+      <h3>Derivada direccional</h3>
+      <p class="corto">*Derivada direccional:* $\frac{\partial f}{\partial v}(a)=\lim_{t\to0}\frac{f(a+tv)-f(a)}{t}$</p>
+      <div class="completo">
+La derivada direccional de $f$ en el punto $a$, en la dirección de $v\in\R^n$, es
+\[
+  \frac{\partial f}{\partial v}(a)=\lim_{t\to0}\frac{f(a+tv)-f(a)}{t}.
+\]
+      </div>
+    </article>
+
+    <article id="corolario-3-2" data-tipo="corolario" data-numero="2" data-pagina="60">
+      <h3></h3>
+      <p class="corto">$(f\circ\lambda)'(0)=\langle\grad f(a),v\rangle=\frac{\partial f}{\partial v}(a)$,\\ si $\lambda(0)=a$ y $\lambda'(0)=v$</p>
+      <div class="completo">
+Sea $f\colon U\to\R$ diferenciable en el abierto $U\subset\R^n$, con $a\in U$. Dado el vector $v=(\alpha_1,\dots,\alpha_n)$, si $\lambda\colon (-\delta,\delta)\to U$ es cualquier camino diferenciable tal que $\lambda(0)=a$ y $\lambda'(0)=v$, se tiene
+\[
+  (f\circ\lambda)'(0)=\langle\grad f(a),v\rangle=\frac{\partial f}{\partial v}(a)=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(a)\cdot\alpha_i.
+\]
+      </div>
+    </article>
+
+    <article id="corolario-3-3" data-tipo="corolario" data-numero="3" data-pagina="61">
+      <h3>Teorema del Valor Medio</h3>
+      <p class="corto">$[a,a+v]\subset U$ $\Rightarrow$ existe $\theta\in(0,1)$ con\\ $f(a+v)-f(a)=\langle\grad f(a+\theta v),v\rangle$</p>
+      <div class="completo">
+Dada $f\colon U\to\R$ diferenciable en el abierto $U\subset\R^n$, si el segmento de recta $[a,a+v]$ está contenido en $U$, entonces existe $\theta\in(0,1)$ tal que
+\[
+  f(a+v)-f(a)=\frac{\partial f}{\partial v}(a+\theta v)=\langle\grad f(a+\theta v),v\rangle=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(a+\theta v)\cdot\alpha_i,
+\]
+donde $v=(\alpha_1,\dots,\alpha_n)$.
+      </div>
+    </article>
+
+    <article id="corolario-3-4" data-tipo="corolario" data-numero="4" data-pagina="61">
+      <h3></h3>
+      <p class="corto">$|\grad f|\leq M$ en $[a,a+v]$ $\Rightarrow$\\ $|f(a+v)-f(a)|\leq M\cdot|v|$</p>
+      <div class="completo">
+Sea $f\colon U\to\R$ diferenciable en el abierto $U\subset\R^n$. Si el segmento de recta $[a,a+v]$ está contenido en $U$ y existe $M&gt;0$ tal que $|\grad f(a+tv)|\leq M$ para todo $t\in[0,1]$, entonces $|f(a+v)-f(a)|\leq M\cdot|v|$.
+      </div>
+    </article>
+
+    <article id="convexo" data-tipo="propiedad" data-pagina="61">
+      <h3>Caso particular del Corolario 4</h3>
+      <p class="corto">$U$ convexo y $|\grad f|\leq M$ $\Rightarrow$\\ $|f(y)-f(x)|\leq M|x-y|$</p>
+      <div class="completo">
+Si $U$ es convexo, $f$ es diferenciable y $|\grad f(x)|\leq M$ para todo $x\in U$, entonces $|f(y)-f(x)|\leq M|x-y|$ para cualesquiera $x,y\in U$.
+      </div>
+    </article>
+
+    <article id="corolario-3-5" data-tipo="corolario" data-numero="5" data-pagina="61">
+      <h3></h3>
+      <p class="corto">$U$ conexo y $\grad f=0$ $\Rightarrow$ $f$ constante</p>
+      <div class="completo">
+Sea $f\colon U\to\R$ diferenciable en el abierto $U\subset\R^n$. Si $U$ es conexo y $\grad f(x)=0$ para todo $x\in U$, entonces $f$ es constante.
+      </div>
+    </article>
+
+    <article id="nivel" data-tipo="definicion" data-pagina="62">
+      <h3>Conjunto de nivel</h3>
+      <p class="corto">*Conjunto de nivel:* $f^{-1}(c)=\{x\in U;\ f(x)=c\}$</p>
+      <div class="completo">
+Dada $f\colon U\to\R$ de clase $C^1$ y $c\in\R$, el conjunto de nivel $c$ de la función $f$ es
+\[
+  f^{-1}(c)=\{x\in U;\ f(x)=c\}.
+\]
+Cuando $n=2$ se llama curva (o línea) de nivel, y cuando $n=3$, superficie de nivel.
+      </div>
+    </article>
+
+    <article id="gradiente-propiedades" data-tipo="propiedad" data-pagina="62">
+      <h3>Propiedades del gradiente</h3>
+      <p class="corto">Si $w=\grad f(a)\neq0$:\\ (1) $f$ crece hacia $w$: $\frac{\partial f}{\partial w}(a)=|w|^2&gt;0$\\ (2) es la dirección en que crece más rápido\\ (3) $w$ es ortogonal al conjunto de nivel</p>
+      <div class="completo">
+Sean $f\in C^1$, $a\in U$ y $w=\grad f(a)\neq0$. Entonces:
+\begin{enumerate}[label=(\arabic*)]
+  \item El gradiente apunta en una dirección según la cual $f$ es creciente:
+  \[
+    \frac{\partial f}{\partial w}(a)=|\grad f(a)|^2&gt;0.
+  \]
+  \item Entre todas las direcciones a lo largo de las cuales $f$ crece, la del gradiente es la de crecimiento más rápido: si $|v|=|\grad f(a)|$, entonces
+  \[
+    \frac{\partial f}{\partial v}(a)\leq\frac{\partial f}{\partial w}(a).
+  \]
+  \item El gradiente de $f$ en $a$ es ortogonal al conjunto de nivel de $f$ que pasa por $a$: si $c=f(a)$ y $\lambda\colon (-\varepsilon,\varepsilon)\to f^{-1}(c)$ es un camino diferenciable en $t=0$ con $\lambda(0)=a$, entonces $\langle\grad f(a),\lambda'(0)\rangle=0$.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="punto-critico" data-tipo="definicion" data-pagina="64">
+      <h3>Punto crítico</h3>
+      <p class="corto">*Punto crítico:* $\grad f(a)=0$</p>
+      <div class="completo">
+$a\in U$ es un punto crítico de la función diferenciable $f\colon U\to\R$ cuando $\grad f(a)=0$.
+      </div>
+    </article>
+  </section>
+  <section data-seccion="3.3">
+    <h2>El Teorema de Schwarz</h2>
+
+    <article id="segundo-orden" data-tipo="definicion" data-pagina="65">
+      <h3>Derivadas parciales de segundo orden</h3>
+      <p class="corto">*Segundo orden:* $\frac{\partial^2f}{\partial x_j\partial x_i}=\frac{\partial}{\partial x_j}\left(\frac{\partial f}{\partial x_i}\right)$</p>
+      <div class="completo">
+Si $f\colon U\to\R$ posee derivadas parciales en todo punto del abierto $U\subset\R^n$, la $j$-ésima derivada parcial de la función $\partial f/\partial x_i\colon U\to\R$ en el punto $x\in U$ se indica por
+\[
+  \frac{\partial^2f}{\partial x_j\partial x_i}(x)=\frac{\partial}{\partial x_j}\left(\frac{\partial f}{\partial x_i}\right)(x),\qquad i,j=1,\dots,n.
+\]
+      </div>
+    </article>
+
+    <article id="clase-c2" data-tipo="definicion" data-pagina="65">
+      <h3>Función de clase $C^2$</h3>
+      <p class="corto">*$f\in C^2$:* las $n^2$ funciones $\frac{\partial^2f}{\partial x_j\partial x_i}$ existen y son continuas</p>
+      <div class="completo">
+Una función $f\colon U\to\R$ es de clase $C^2$ cuando las $n^2$ funciones $\dfrac{\partial^2f}{\partial x_j\partial x_i}\colon U\to\R$ existen y son continuas. Se escribe $f\in C^2$.
+      </div>
+    </article>
+
+    <article id="mixtas" data-tipo="propiedad" data-pagina="65">
+      <h3>Las derivadas mixtas pueden no coincidir</h3>
+      <p class="corto">Que existan no asegura que $\frac{\partial^2f}{\partial x_j\partial x_i}=\frac{\partial^2f}{\partial x_i\partial x_j}$</p>
+      <div class="completo">
+La mera existencia de las derivadas parciales de segundo orden en todos los puntos donde $f$ está definida no asegura que se tenga
+\[
+  \frac{\partial^2f}{\partial x_j\partial x_i}=\frac{\partial^2f}{\partial x_i\partial x_j}.
+\]
+      </div>
+    </article>
+
+    <article id="hessiana" data-tipo="definicion" data-pagina="66">
+      <h3>Matriz hessiana</h3>
+      <p class="corto">*Matriz hessiana:* $h_{ij}(x)=\frac{\partial^2f}{\partial x_i\partial x_j}(x)$,\\ simétrica si $f\in C^2$</p>
+      <div class="completo">
+En todo punto $x\in U$ donde existen las derivadas parciales de segundo orden de $f\colon U\to\R$, la matriz hessiana de $f$ es la matriz $h(x)=[h_{ij}(x)]$ formada por los números
+\[
+  h_{ij}(x)=\frac{\partial^2f}{\partial x_i\partial x_j}(x).
+\]
+Si $f$ es de clase $C^2$, la matriz hessiana de $f$ es simétrica.
+      </div>
+    </article>
+
+    <article id="lema-3-1" data-tipo="lema" data-numero="1" data-pagina="66">
+      <h3></h3>
+      <p class="corto">$K$ compacto, $f$ continua en $X\times K$:\\ para todo $\varepsilon&gt;0$ existe $\delta&gt;0$ tal que\\ $|x-x_0|&lt;\delta$ $\Rightarrow$ $|f(x,t)-f(x_0,t)|&lt;\varepsilon$\\ para todo $t\in K$</p>
+      <div class="completo">
+Sean $X\subset\R^m$ un conjunto arbitrario y $K\subset\R^n$ compacto. Fijemos $x_0\in X$. Si $f\colon X\times K\to\R^p$ es continua, entonces para todo $\varepsilon&gt;0$ existe $\delta&gt;0$ tal que $x\in X$ y $|x-x_0|&lt;\delta$ implican $|f(x,t)-f(x_0,t)|&lt;\varepsilon$, cualquiera que sea $t\in K$.
+      </div>
+    </article>
+
+    <article id="teorema-3-3" data-tipo="teorema" data-numero="3" data-pagina="66">
+      <h3>Derivación bajo el signo de integral</h3>
+      <p class="corto">$\varphi(x)=\int_a^b f(x,t)\,dt$ $\Rightarrow$ $\frac{\partial\varphi}{\partial x_i}(x)=\int_a^b\frac{\partial f}{\partial x_i}(x,t)\,dt$,\\ si $f$ y $\frac{\partial f}{\partial x_i}$ son continuas</p>
+      <div class="completo">
+Dado $U\subset\R^n$ abierto, sea $f\colon U\times[a,b]\to\R$ continua, tal que la $i$-ésima derivada parcial $\dfrac{\partial f}{\partial x_i}(x,t)$ existe para todo punto $(x,t)\in U\times[a,b]$ y la función $\partial f/\partial x_i\colon U\times[a,b]\to\R$, así definida, es continua. Entonces la función $\varphi\colon U\to\R$, dada por
+\[
+  \varphi(x)=\int_a^b f(x,t)\,dt,
+\]
+posee la $i$-ésima derivada parcial en cada punto $x\in U$, y
+\[
+  \frac{\partial\varphi}{\partial x_i}(x)=\int_a^b\frac{\partial f}{\partial x_i}(x,t)\,dt.
+\]
+En suma, se puede derivar bajo el signo de integral, siempre que el integrando resultante sea una función continua.
+      </div>
+    </article>
+
+    <article id="teorema-3-4" data-tipo="teorema" data-numero="4" data-pagina="67">
+      <h3>Schwarz</h3>
+      <p class="corto">$f\in C^2$ $\Rightarrow$ $\frac{\partial^2f}{\partial x_i\partial x_j}(x)=\frac{\partial^2f}{\partial x_j\partial x_i}(x)$</p>
+      <div class="completo">
+Si $f\colon U\to\R$ es de clase $C^2$ en el abierto $U\subset\R^n$, entonces, para cualesquiera $i,j=1,\dots,n$ y $x\in U$, se tiene
+\[
+  \frac{\partial^2f}{\partial x_i\partial x_j}(x)=\frac{\partial^2f}{\partial x_j\partial x_i}(x).
+\]
+      </div>
+    </article>
+
+    <article id="orden-no-importa" data-tipo="propiedad" data-pagina="68">
+      <h3>El orden de derivación no importa</h3>
+      <p class="corto">Con las parciales de orden $k$ continuas, el orden de derivación no importa</p>
+      <div class="completo">
+Si todas las derivadas parciales de orden $k$ de $f\colon U\to\R$ existen y son continuas, entonces la derivada de orden $k$
+\[
+  \frac{\partial^kf}{\partial x_{i_1}\partial x_{i_2}\cdots\partial x_{i_k}}(a)
+\]
+no depende del orden en que se hacen las derivaciones.
+      </div>
+    </article>
+
+    <article id="clase-ck" data-tipo="definicion" data-pagina="68">
+      <h3>Funciones de clase $C^k$ y $C^\infty$</h3>
+      <p class="corto">*$f\in C^k$:* las parciales de orden $k$ existen y son continuas\\ *$f\in C^\infty$:* $f\in C^k$ para todo $k$</p>
+      <div class="completo">
+Una función $f\colon U\to\R$ es de clase $C^k$, y se escribe $f\in C^k$, cuando posee en cada punto de $U$ todas las derivadas parciales de orden $k$ y estas son funciones continuas en $U$. Es de clase $C^\infty$ cuando $f\in C^k$ para todo $k=1,2,3,\dots$
+      </div>
+    </article>
+  </section>
+  <section data-seccion="3.4">
+    <h2>La fórmula de Taylor</h2>
+
+    <article id="lema-3-2" data-tipo="lema" data-numero="2" data-pagina="68">
+      <h3></h3>
+      <p class="corto">$r\in C^2$, con $r$ y sus parciales de orden 1 y 2 nulas en $0$ $\Rightarrow$ $\lim_{v\to0}\frac{r(v)}{|v|^2}=0$</p>
+      <div class="completo">
+Sea $r\colon B\to\R$ de clase $C^2$ en la bola abierta $B\subset\R^n$ de centro $0$. Si
+\[
+  r(0)=\frac{\partial r}{\partial x_i}(0)=\frac{\partial^2r}{\partial x_i\partial x_j}(0)=0
+\]
+para cualesquiera $i,j=1,\dots,n$, entonces $\lim\limits_{v\to0}\dfrac{r(v)}{|v|^2}=0$.
+      </div>
+    </article>
+
+    <article id="teorema-3-5" data-tipo="teorema" data-numero="5" data-pagina="69">
+      <h3>Fórmula de Taylor</h3>
+      <p class="corto">$f(a+v)-f(a)=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}\cdot\alpha_i+\frac{1}{2}\sum_{i,j=1}^{n}\frac{\partial^2f}{\partial x_i\partial x_j}\cdot\alpha_i\alpha_j+r(v)$,\\ con $\lim_{v\to0}\frac{r(v)}{|v|^2}=0$</p>
+      <div class="completo">
+Sea $f\colon U\to\R$ de clase $C^2$ en el abierto $U\subset\R^n$. Fijado $a\in U$, para todo $v=(\alpha_1,\dots,\alpha_n)\in\R^n$ tal que $a+v\in U$, escribamos
+\[
+  f(a+v)-f(a)=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}\cdot\alpha_i+\frac{1}{2}\sum_{i,j=1}^{n}\frac{\partial^2f}{\partial x_i\partial x_j}\cdot\alpha_i\alpha_j+r(v),
+\]
+con las derivadas calculadas en el punto $a$. Entonces $\lim\limits_{v\to0}\dfrac{r(v)}{|v|^2}=0$.
+      </div>
+    </article>
+
+    <article id="taylor-rho" data-tipo="observacion" data-pagina="70">
+      <h3></h3>
+      <p class="corto">$r(v)=\rho(v)\cdot|v|^2$, con $\lim_{v\to0}\rho(v)=0$</p>
+      <div class="completo">
+Si se pone $\rho(v)=r(v)/|v|^2$ para $v\neq0$ y $\rho(0)=0$, la fórmula de Taylor se escribe
+\[
+  f(a+v)-f(a)=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}\cdot\alpha_i+\frac{1}{2}\sum_{i,j=1}^{n}\frac{\partial^2f}{\partial x_i\partial x_j}\cdot\alpha_i\alpha_j+\rho(v)\cdot|v|^2,
+\]
+donde $\lim\limits_{v\to0}\rho(v)=0$.
+      </div>
+    </article>
+  </section>
+  <section data-seccion="3.5">
+    <h2>Puntos críticos</h2>
+
+    <article id="forma-cuadratica" data-tipo="definicion" data-pagina="70">
+      <h3>Forma cuadrática</h3>
+      <p class="corto">*Forma cuadrática:* $H\cdot v^2=\sum_{i,j=1}^{n}h_{ij}\alpha_i\alpha_j$,\\ con $[h_{ij}]$ simétrica</p>
+      <div class="completo">
+Una forma cuadrática $H\colon \R^n\to\R$ es una función cuyo valor en el vector $v=(\alpha_1,\dots,\alpha_n)$ es
+\[
+  H\cdot v^2=\sum_{i,j=1}^{n}h_{ij}\alpha_i\alpha_j,
+\]
+donde $[h_{ij}]$ es una matriz simétrica $n\times n$.
+      </div>
+    </article>
+
+    <article id="homogeneidad" data-tipo="propiedad" data-pagina="70">
+      <h3>Homogeneidad de la forma cuadrática</h3>
+      <p class="corto">$H\cdot(tv)^2=t^2\cdot(H\cdot v^2)$</p>
+      <div class="completo">
+Si $t\in\R$, entonces $H\cdot(tv)^2=t^2\cdot(H\cdot v^2)$.
+      </div>
+    </article>
+
+    <article id="signo-forma" data-tipo="definicion" data-pagina="70">
+      <h3>Signo de una forma cuadrática</h3>
+      <p class="corto">*No negativa:* $H\cdot v^2\geq0$\\ *Positiva:* $H\cdot v^2&gt;0$ si $v\neq0$\\ *Indefinida:* toma los dos signos</p>
+      <div class="completo">
+Una forma cuadrática $H\colon \R^n\to\R$ es:
+\begin{itemize}
+  \item no negativa, cuando $H\cdot v^2\geq0$ para todo $v\in\R^n$;
+  \item positiva, cuando $H\cdot v^2&gt;0$ para todo $v\neq0$ en $\R^n$;
+  \item indefinida, cuando existen $v,w\in\R^n$ tales que $H\cdot v^2&gt;0$ y $H\cdot w^2&lt;0$.
+\end{itemize}
+De modo análogo se definen las formas cuadráticas negativa y no positiva. Cuando $H$ es positiva o negativa, se dice que es definida.
+      </div>
+    </article>
+
+    <article id="autoadjunto" data-tipo="propiedad" data-pagina="71">
+      <h3>Operador autoadjunto asociado</h3>
+      <p class="corto">$H\cdot v^2=\langle H_0\cdot v,v\rangle$, con $H_0$ autoadjunto\\ $H$ definida $\Rightarrow$ $H_0$ invertible</p>
+      <div class="completo">
+Sea $H$ una forma cuadrática de matriz $[h_{ij}]$ y $H_0\colon \R^n\to\R^n$ el operador lineal con esa matriz en la base canónica. $H_0$ es autoadjunto y $H\cdot v^2=\langle H_0\cdot v,v\rangle$ para todo $v\in\R^n$. Recíprocamente, todo operador autoadjunto $H_0$ define así una forma cuadrática. Si $H$ es definida, $H_0$ es invertible.
+      </div>
+    </article>
+
+    <article id="forma-hessiana" data-tipo="definicion" data-pagina="71">
+      <h3>Forma cuadrática hessiana</h3>
+      <p class="corto">*Forma hessiana:* $H(x)\cdot v^2=\sum_{i,j=1}^{n}\frac{\partial^2f}{\partial x_i\partial x_j}(x)\cdot\alpha_i\alpha_j$</p>
+      <div class="completo">
+Dada $f\colon U\to\R$ de clase $C^2$ en el abierto $U\subset\R^n$, la forma cuadrática hessiana $H(x)=(Hf)(x)$ de $f$ en el punto $x\in U$ es aquella cuya matriz es la matriz hessiana de $f$ en $x$. Así, para todo $v=(\alpha_1,\dots,\alpha_n)\in\R^n$,
+\[
+  H(x)\cdot v^2=\sum_{i,j=1}^{n}\frac{\partial^2f}{\partial x_i\partial x_j}(x)\cdot\alpha_i\alpha_j.
+\]
+      </div>
+    </article>
+
+    <article id="extremo-local" data-tipo="definicion" data-pagina="71">
+      <h3>Máximo y mínimo local</h3>
+      <p class="corto">*Máximo local:* $f(x)\leq f(a)$ en $U\cap B(a;\delta)$\\ *Mínimo local:* $f(x)\geq f(a)$ en $U\cap B(a;\delta)$</p>
+      <div class="completo">
+$a\in U$ es un punto de máximo local de $f\colon U\to\R$ cuando existe $\delta&gt;0$ tal que $f(x)\leq f(a)$ para todo $x\in U\cap B(a;\delta)$. De modo análogo se define un punto de mínimo local.
+      </div>
+    </article>
+
+    <article id="extremo-critico" data-tipo="propiedad" data-pagina="71">
+      <h3>Los extremos locales son puntos críticos</h3>
+      <p class="corto">$f$ diferenciable: máximo o mínimo local $\Rightarrow$ punto crítico</p>
+      <div class="completo">
+Todo punto de máximo o de mínimo local de una función diferenciable $f\colon U\to\R$ es un punto crítico de $f$.
+      </div>
+    </article>
+
+    <article id="teorema-3-6" data-tipo="teorema" data-numero="6" data-pagina="72">
+      <h3></h3>
+      <p class="corto">$a$ punto crítico, $f\in C^2$:\\ $H(a)$ positiva $\Rightarrow$ mínimo local\\ $H(a)$ negativa $\Rightarrow$ máximo local\\ $H(a)$ indefinida $\Rightarrow$ ni máximo ni mínimo</p>
+      <div class="completo">
+Sea $a\in U$ un punto crítico de la función $f\colon U\to\R$, de clase $C^2$.
+\begin{enumerate}[label=(\alph*)]
+  \item Si la forma cuadrática hessiana $H(a)$ es positiva, $a$ es un punto de mínimo local de $f$.
+  \item Si $H(a)$ es negativa, $a$ es un punto de máximo local.
+  \item Si $H(a)$ es indefinida, $a$ no es punto de máximo ni de mínimo local de $f$.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="corolario-3-6" data-tipo="corolario" data-numero="6" data-pagina="73">
+      <h3></h3>
+      <p class="corto">Mínimo local en $a$ $\Rightarrow$ $H(a)$ no negativa\\ Máximo local en $a$ $\Rightarrow$ $H(a)$ no positiva</p>
+      <div class="completo">
+Si la función $f\colon U\to\R$, de clase $C^2$, posee un mínimo (resp. máximo) local en el punto $a\in U$, entonces la forma cuadrática hessiana de $f$ es no negativa (resp. no positiva) en ese punto.
+      </div>
+    </article>
+
+    <article id="extremo-estricto" data-tipo="definicion" data-pagina="73">
+      <h3>Extremo local estricto</h3>
+      <p class="corto">*Estricto:* cerca de $a$ no hay otro $x$ con $f(x)=f(a)$</p>
+      <div class="completo">
+Un punto de mínimo (resp. máximo) local $a$ es estricto cuando en una pequeña bola de centro $a$ no hay otros puntos $x$ con $f(x)=f(a)$.
+      </div>
+    </article>
+
+    <article id="hessiana-estricto" data-tipo="propiedad" data-pagina="73">
+      <h3>Hessiana definida y extremo estricto</h3>
+      <p class="corto">Crítico con $H(a)$ positiva (negativa) $\Rightarrow$ mínimo (máximo) local estricto</p>
+      <div class="completo">
+Si $a$ es un punto crítico de $f\in C^2$ y la forma hessiana es positiva (resp. negativa) en $a$, entonces $a$ es un punto de mínimo (resp. máximo) local estricto.
+      </div>
+    </article>
+
+    <article id="silla" data-tipo="definicion" data-pagina="73">
+      <h3>Punto de silla</h3>
+      <p class="corto">*Punto de silla:* crítico que no es máximo ni mínimo local</p>
+      <div class="completo">
+Un punto de silla es un punto crítico que no es de máximo ni de mínimo local.
+      </div>
+    </article>
+
+    <article id="completar-cuadrado" data-tipo="propiedad" data-pagina="73">
+      <h3>Método de completar el cuadrado (Lagrange)</h3>
+      <p class="corto">Completar el cuadrado: $a^2+2ab=(a+b)^2-b^2$ elimina $xy$, $xz$, $yz$</p>
+      <div class="completo">
+Para decidir si una forma cuadrática es positiva, negativa o indefinida se usa $a^2+2ab=(a+b)^2-b^2$: mediante sucesivos cambios de variables se eliminan los términos $xy$, $xz$, $yz$, etc., y quedan solo términos del tipo $x^2$, $y^2$, $z^2$, etc.
+      </div>
+    </article>
+  </section>
+  <h1>Capítulo 4. Funciones implícitas</h1>
+  <section data-seccion="4.1">
+    <h2>Una función implícita</h2>
+
+    <article id="teorema-4-1" data-tipo="teorema" data-numero="1" data-pagina="84">
+      <h3>Teorema de la Función Implícita</h3>
+      <p class="corto">$f\in C^k$, $f(x_0,y_0)=c$, $\frac{\partial f}{\partial y}(x_0,y_0)\neq0$ $\Rightarrow$\\ para cada $x\in B$ hay un único $y=\xi(x)\in J$\\ con $f(x,\xi(x))=c$. Además $\xi\in C^k$ y\\ $\frac{\partial\xi}{\partial x_i}(x)=-\frac{\frac{\partial f}{\partial x_i}(x,\xi(x))}{\frac{\partial f}{\partial y}(x,\xi(x))}$</p>
+      <div class="completo">
+Dada la función $f\colon U\to\R$, de clase $C^k$ $(k\geq1)$ en el abierto $U\subset\R^{n+1}$, sea $(x_0,y_0)\in U$ tal que $f(x_0,y_0)=c$ y $\dfrac{\partial f}{\partial y}(x_0,y_0)\neq0$. Existen una bola $B=B(x_0;\delta)\subset\R^n$ y un intervalo $J=(y_0-\varepsilon,y_0+\varepsilon)$ con las siguientes propiedades:
+\begin{enumerate}[label=(\arabic*)]
+  \item $B\times\overline{J}\subset U$ y $\dfrac{\partial f}{\partial y}(x,y)\neq0$ para todo $(x,y)\in B\times\overline{J}$;
+  \item para todo $x\in B$ existe un único $y=\xi(x)\in J$ tal que $f(x,y)=f(x,\xi(x))=c$.
+\end{enumerate}
+La función $\xi\colon B\to J$, así definida, es de clase $C^k$ y sus derivadas parciales en cada punto $x\in B$ están dadas por
+\[
+  \frac{\partial\xi}{\partial x_i}(x)=-\,\frac{\dfrac{\partial f}{\partial x_i}(x,\xi(x))}{\dfrac{\partial f}{\partial y}(x,\xi(x))}.
+\]
+      </div>
+    </article>
+
+    <article id="grafico-local" data-tipo="propiedad" data-pagina="86">
+      <h3>El conjunto de nivel es localmente un gráfico</h3>
+      <p class="corto">$f^{-1}(c)\cap V$ es el gráfico de $\xi\colon B\to J$</p>
+      <div class="completo">
+En las condiciones del Teorema 1, si $V=B\times J\subset\R^{n+1}$, se tiene
+\[
+  f^{-1}(c)\cap V=\{(x,\xi(x))\in\R^{n+1};\ x\in B\}.
+\]
+Es decir, $f^{-1}(c)\cap V$ es el gráfico de la función $\xi\colon B\to J$.
+      </div>
+    </article>
+
+    <article id="despejar" data-tipo="propiedad" data-pagina="86">
+      <h3>Despejar otra coordenada</h3>
+      <p class="corto">$\frac{\partial f}{\partial x_i}(z_0)\neq0$ $\Rightarrow$ se despeja $x_i$ en función de las otras $n$</p>
+      <div class="completo">
+Si para algún entero $i\in[1,n+1]$ se tiene $\dfrac{\partial f}{\partial x_i}(z_0)\neq0$, con $z_0\in U$ y $f(z_0)=c$, existe un abierto $V$ que contiene a $z_0$ tal que, para $z\in V$, la ecuación $f(z)=c$ define $x_i=\xi(x_1,\dots,x_{i-1},x_{i+1},\dots,x_{n+1})$ como función de las otras $n$ coordenadas, y $f^{-1}(c)\cap V$ es el gráfico de esa función $\xi$, de clase $C^k$.
+      </div>
+    </article>
+
+    <article id="grafico-gradiente" data-tipo="propiedad" data-pagina="86">
+      <h3>Condición con el gradiente</h3>
+      <p class="corto">$\grad f(z_0)\neq0$ $\Rightarrow$ $f^{-1}(c)$ es un gráfico cerca de $z_0$</p>
+      <div class="completo">
+Si $\grad f(z_0)\neq0$ y $f(z_0)=c$, existe un abierto $V$ que contiene a $z_0$ tal que $f^{-1}(c)\cap V$ es el gráfico de una función real de $n$ variables, de clase $C^k$.
+      </div>
+    </article>
+  </section>
+  <h1>Capítulo 5. Aplicaciones diferenciables</h1>
+  <section data-seccion="5.1">
+    <h2>La derivada como transformación lineal</h2>
+
+    <article id="aplicacion-diferenciable" data-tipo="definicion" data-pagina="98">
+      <h3>Aplicación diferenciable en un punto</h3>
+      <p class="corto">*Diferenciable en $a$:* $f\colon U\to\R^n$ lo es si lo es cada coordenada $f_1,\dots,f_n$</p>
+      <div class="completo">
+Una aplicación $f\colon U\to\R^n$, definida en el abierto $U\subset\R^m$, es diferenciable en el punto $a\in U$ cuando cada una de sus funciones coordenadas $f_1,\dots,f_n\colon U\to\R$ es diferenciable en ese punto.
+      </div>
+    </article>
+
+    <article id="dif-coordenadas" data-tipo="propiedad" data-pagina="98">
+      <h3>Diferenciabilidad por coordenadas</h3>
+      <p class="corto">$f_i(a+v)-f_i(a)=\sum_{j=1}^{m}\frac{\partial f_i}{\partial x_j}(a)\cdot\alpha_j+r_i(v)$,\\ con $\lim_{v\to0}\frac{r_i(v)}{|v|}=0$</p>
+      <div class="completo">
+Si $f\colon U\to\R^n$ es diferenciable en $a$, entonces para todo $v=(\alpha_1,\dots,\alpha_m)$ tal que $a+v\in U$ y para cada $i=1,\dots,n$ se tiene
+\[
+  f_i(a+v)-f_i(a)=\sum_{j=1}^{m}\frac{\partial f_i}{\partial x_j}(a)\cdot\alpha_j+r_i(v),\qquad\text{con}\quad \lim_{v\to0}\frac{r_i(v)}{|v|}=0.
+\]
+      </div>
+    </article>
+
+    <article id="jacobiana" data-tipo="definicion" data-pagina="98">
+      <h3>Matriz jacobiana</h3>
+      <p class="corto">*Matriz jacobiana:* $Jf(a)=\left[\frac{\partial f_i}{\partial x_j}(a)\right]\in M(n\times m)$</p>
+      <div class="completo">
+La matriz jacobiana de $f$ en el punto $a$ es
+\[
+  Jf(a)=\left[\frac{\partial f_i}{\partial x_j}(a)\right]\in M(n\times m).
+\]
+      </div>
+    </article>
+
+    <article id="derivada" data-tipo="definicion" data-pagina="98">
+      <h3>Derivada de una aplicación</h3>
+      <p class="corto">*Derivada:* $f'(a)\colon\R^m\to\R^n$ lineal, de matriz $Jf(a)$</p>
+      <div class="completo">
+La derivada de $f$ en $a$ es la transformación lineal $f'(a)\colon \R^m\to\R^n$ cuya matriz en las bases canónicas de $\R^m$ y $\R^n$ es $Jf(a)$.
+      </div>
+    </article>
+
+    <article id="derivada-vector" data-tipo="propiedad" data-pagina="98">
+      <h3>Valor de la derivada en un vector</h3>
+      <p class="corto">$f'(a)\cdot v=(\beta_1,\dots,\beta_n)$, con $\beta_i=\frac{\partial f_i}{\partial v}(a)$</p>
+      <div class="completo">
+Para todo $v=(\alpha_1,\dots,\alpha_m)\in\R^m$ se tiene $f'(a)\cdot v=(\beta_1,\dots,\beta_n)$, donde
+\[
+  \beta_i=\sum_{j=1}^{m}\frac{\partial f_i}{\partial x_j}(a)\cdot\alpha_j=\frac{\partial f_i}{\partial v}(a).
+\]
+      </div>
+    </article>
+
+    <article id="direccional-aplicacion" data-tipo="definicion" data-pagina="98">
+      <h3>Derivada direccional de una aplicación</h3>
+      <p class="corto">*Derivada direccional:* $\frac{\partial f}{\partial v}(a)=\lim_{t\to0}\frac{f(a+tv)-f(a)}{t}$</p>
+      <div class="completo">
+La derivada direccional de la aplicación $f$ en el punto $a$, en la dirección del vector $v$, es
+\[
+  \frac{\partial f}{\partial v}(a)=\lim_{t\to0}\frac{f(a+tv)-f(a)}{t}.
+\]
+      </div>
+    </article>
+
+    <article id="direccional-derivada" data-tipo="propiedad" data-pagina="99">
+      <h3>Derivada direccional y derivada</h3>
+      <p class="corto">$\frac{\partial f}{\partial v}(a)=f'(a)\cdot v=(f\circ\lambda)'(0)$,\\ si $\lambda(0)=a$ y $\lambda'(0)=v$</p>
+      <div class="completo">
+Si $f$ es diferenciable en $a$, entonces
+\[
+  \frac{\partial f}{\partial v}(a)=\left(\frac{\partial f_1}{\partial v}(a),\dots,\frac{\partial f_n}{\partial v}(a)\right)=f'(a)\cdot v.
+\]
+Más generalmente, $\dfrac{\partial f}{\partial v}(a)=(f\circ\lambda)'(0)$ para cualquier camino diferenciable $\lambda\colon (-\delta,\delta)\to U$ con $\lambda(0)=a$ y $\lambda'(0)=v$.
+      </div>
+    </article>
+
+    <article id="aproximacion-lineal" data-tipo="propiedad" data-pagina="99">
+      <h3>Aproximación lineal</h3>
+      <p class="corto">Aproximación lineal:\\ $f(a+v)-f(a)=f'(a)\cdot v+r(v)$,\\ con $\lim_{v\to0}\frac{r(v)}{|v|}=0$</p>
+      <div class="completo">
+Si $f\colon U\to\R^n$ es diferenciable en $a$, entonces
+\[
+  f(a+v)-f(a)=f'(a)\cdot v+r(v),\qquad\text{con}\quad \lim_{v\to0}\frac{r(v)}{|v|}=0.
+\]
+Esta condición también se escribe
+\[
+  f(a+v)-f(a)=f'(a)\cdot v+\rho(v)\cdot|v|,\qquad\text{con}\quad \lim_{v\to0}\rho(v)=0.
+\]
+      </div>
+    </article>
+
+    <article id="unicidad" data-tipo="propiedad" data-pagina="99">
+      <h3>Unicidad de la derivada</h3>
+      <p class="corto">Unicidad: si $T$ es lineal y\\ $f(a+v)-f(a)=T\cdot v+r(v)$,\\ con $\lim_{v\to0}\frac{r(v)}{|v|}=0$, entonces $T=f'(a)$</p>
+      <div class="completo">
+Si una transformación lineal $T\colon \R^m\to\R^n$ es tal que, para $a,a+v\in U$, se tiene
+\[
+  f(a+v)-f(a)=T\cdot v+r(v),\qquad\text{con}\quad \lim_{v\to0}\frac{r(v)}{|v|}=0,
+\]
+entonces $T=f'(a)$.
+      </div>
+    </article>
+
+    <article id="aplicacion-derivada" data-tipo="definicion" data-pagina="99">
+      <h3>Aplicación derivada</h3>
+      <p class="corto">*Aplicación derivada:* $f'\colon U\to\mathcal{L}(\R^m;\R^n)$, $x\mapsto f'(x)$</p>
+      <div class="completo">
+Una aplicación $f\colon U\to\R^n$ es diferenciable en $U$ cuando es diferenciable en todos los puntos de $U$. Queda entonces definida la aplicación derivada $f'\colon U\to\mathcal{L}(\R^m;\R^n)$, que asocia a cada $x\in U$ la transformación lineal $f'(x)\colon \R^m\to\R^n$. El conjunto $\mathcal{L}(\R^m;\R^n)$ de las transformaciones lineales de $\R^m$ en $\R^n$ se identifica con el conjunto $M(n\times m)$ de las matrices $n\times m$ o con el espacio $\R^{nm}$.
+      </div>
+    </article>
+
+    <article id="derivada-continua" data-tipo="propiedad" data-pagina="100">
+      <h3>Clase $C^1$ y continuidad de la derivada</h3>
+      <p class="corto">$f'$ continua $\Leftrightarrow$ $f\in C^1$</p>
+      <div class="completo">
+La aplicación derivada $f'\colon U\to\mathcal{L}(\R^m;\R^n)$ es continua si, y solo si, lo es cada una de las funciones $\partial f_i/\partial x_j\colon U\to\R$, es decir, si, y solo si, $f$ es de clase $C^1$. La continuidad de esas derivadas parciales implica que $f$ es diferenciable.
+      </div>
+    </article>
+
+    <article id="aplicacion-ck" data-tipo="definicion" data-pagina="100">
+      <h3>Aplicaciones de clase $C^k$ y $C^\infty$</h3>
+      <p class="corto">*$f\in C^k$:* $f'\in C^{k-1}$\\ *$f\in C^\infty$:* $f\in C^k$ para todo $k$</p>
+      <div class="completo">
+Una aplicación $f\colon U\to\R^n$ es de clase $C^k$ cuando es diferenciable y su derivada $f'\colon U\to\R^{nm}$ es de clase $C^{k-1}$. Es de clase $C^\infty$ cuando $f\in C^k$ para todo $k\in\N$; en ese caso, también $f'\in C^\infty$.
+      </div>
+    </article>
+  </section>
+  <section data-seccion="5.2">
+    <h2>Ejemplos de derivadas</h2>
+
+    <article id="diferencial" data-tipo="definicion" data-pagina="101">
+      <h3>Diferencial de una función</h3>
+      <p class="corto">*Diferencial:* $df=\sum_{i=1}^{m}\frac{\partial f}{\partial x_i}\,dx_i$, $df(a)\cdot v=\langle\grad f(a),v\rangle$</p>
+      <div class="completo">
+Sea $f\colon U\to\R$ una función definida en el abierto $U\subset\R^m$, diferenciable en el punto $a\in U$. Su derivada $f'(a)\colon \R^m\to\R$ es un funcional lineal que también se llama diferencial de $f$ y se escribe $df(a)$. Para $v=(\alpha_1,\dots,\alpha_m)$,
+\[
+  df(a)\cdot v=\sum_{i=1}^{m}\frac{\partial f}{\partial x_i}(a)\cdot\alpha_i=\frac{\partial f}{\partial v}(a)=\langle\grad f(a),v\rangle.
+\]
+La diferencial $dx_i$ de la $i$-ésima función coordenada cumple $dx_i\cdot v=\alpha_i$, de modo que
+\[
+  df=\sum_{i=1}^{m}\frac{\partial f}{\partial x_i}\,dx_i.
+\]
+      </div>
+    </article>
+
+    <article id="derivada-compleja" data-tipo="definicion" data-pagina="102">
+      <h3>Derivada compleja</h3>
+      <p class="corto">*Derivada compleja:* $f'(z)=\lim_{H\to0}\frac{f(z+H)-f(z)}{H}$</p>
+      <div class="completo">
+Sea $f\colon U\to\C$ una función definida en el abierto $U\subset\C$. La derivada de $f$ en el punto $z\in U$ es el número complejo
+\[
+  f'(z)=\lim_{H\to0}\frac{f(z+H)-f(z)}{H},
+\]
+cuando tal límite existe. Esto equivale a
+\[
+  f(z+H)-f(z)=f'(z)\cdot H+r(H),\qquad\text{donde}\quad \lim_{H\to0}\frac{r(H)}{|H|}=0.
+\]
+      </div>
+    </article>
+
+    <article id="compleja-real" data-tipo="propiedad" data-pagina="103">
+      <h3>Derivada compleja y derivada real</h3>
+      <p class="corto">$f$ es derivable en $z$ $\Leftrightarrow$ $f'(z)\colon\R^2\to\R^2$ es multiplicar por un complejo fijo</p>
+      <div class="completo">
+$f\colon U\to\C$ es derivable en $z\in U$ si, y solo si, la aplicación $f\colon U\to\R^2$ es diferenciable en $z$ y su derivada $f'(z)\colon \R^2\to\R^2$ consiste en multiplicar por un número complejo fijo.
+      </div>
+    </article>
+
+    <article id="cauchy-riemann" data-tipo="propiedad" data-pagina="103">
+      <h3>Ecuaciones de Cauchy--Riemann</h3>
+      <p class="corto">Cauchy--Riemann: si $f=u+i\cdot v$ es diferenciable, es derivable $\Leftrightarrow$\\ $\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y}$ y $\frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}$</p>
+      <div class="completo">
+Sea $f(z)=u(x,y)+i\cdot v(x,y)$, con $z=x+yi$, diferenciable como aplicación $f\colon U\to\R^2$. La función compleja $f$ es derivable en $U$ si, y solo si, en todo punto $z=x+yi\in U$ valen
+\[
+  \frac{\partial u}{\partial x}=\frac{\partial v}{\partial y}\qquad\text{y}\qquad \frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}.
+\]
+En ese caso,
+\[
+  f'(z)=\frac{\partial u}{\partial x}+i\,\frac{\partial v}{\partial x}=\frac{\partial v}{\partial y}-i\,\frac{\partial u}{\partial y}.
+\]
+      </div>
+    </article>
+  </section>

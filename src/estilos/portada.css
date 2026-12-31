@@ -1,0 +1,51 @@
+/* La portada es un mapa de llaves: el título se abre en unidades, temas y secciones */
+.portada { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: calc(100dvh - var(--barra)); padding: 18px 28px; }
+.portada ul { list-style: none; margin: 0; padding: 0; }
+
+.portada header { flex: none; width: 300px; }
+.portada h1 { margin: 0; font-size: 84px; line-height: .95; font-weight: 400; -webkit-text-stroke: 1.6px; text-transform: uppercase; }
+.portada header p { margin: 14px 0 0; font-size: 24px; text-wrap: balance; }
+.portada h2 { display: inline-block; margin: 26px 0 4px; font-size: 28px; font-weight: 400; border-bottom: 3px solid #1a1a1a; }
+.portada header li { font-size: 25px; line-height: 1.36; }
+
+.portada .llave { position: relative; padding-left: 40px; }
+.llave > svg { position: absolute; left: 4px; top: 0; width: 32px; overflow: visible; }
+.portada nav > .llave { padding-left: 58px; }
+.portada nav > .llave > svg { width: 48px; }
+.opcion, .tema { display: flex; align-items: center; }
+.opcion + .opcion { margin-top: 26px; }
+.tema + .tema { margin-top: 12px; }
+
+.abrir { flex: none; width: 236px; padding: 12px 18px 14px; background: #fff39a; border: 5px solid #1a1a1a; border-radius: 18px 12px 20px 10px / 12px 19px 11px 17px; }
+.abrir > * { display: block; }
+.abrir strong { font-size: 40px; line-height: 1.1; font-weight: 400; -webkit-text-stroke: .8px; }
+.abrir > span { line-height: 1.2; text-wrap: balance; }
+.abrir small { margin-top: 6px; font-size: 19px; }
+.abrir:hover { background: #ffe94d; }
+.tema h3 { flex: none; width: 206px; margin: 0; font-size: 23px; line-height: 1.22; font-weight: 400; text-wrap: balance; }
+.tema h3 mark { display: table; margin-left: 0; }
+.tema .llave a { display: block; width: max-content; max-width: 100%; padding: 1px 8px; font-size: 21px; line-height: 1.3; border-radius: 8px 5px 9px 4px; }
+.tema .llave a > span:first-child { display: inline-block; min-width: 1.5em; }
+.tema .llave a:hover { background: var(--resaltador); }
+
+@media (max-width: 1220px) {
+  .portada { flex-direction: column; align-items: stretch; max-width: 940px; margin: 0 auto; gap: 30px; }
+  .portada header { width: auto; }
+  .portada h1 { font-size: clamp(60px, 11vw, 92px); }
+  .portada header ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
+}
+@media (max-width: 860px) {
+  .portada { padding: 24px 14px 40px; }
+  .portada nav > .llave { padding-left: 40px; }
+  .portada nav > .llave > svg { width: 34px; left: 0; }
+  .opcion, .tema { display: block; }
+  .abrir { display: block; width: auto; max-width: 330px; margin-bottom: 16px; }
+  .tema h3 { width: auto; margin-bottom: 4px; }
+  .tema h3 mark { display: inline; }
+  .opcion + .opcion { margin-top: 40px; }
+  .tema + .tema { margin-top: 20px; }
+  .portada .llave .llave { padding-left: 34px; }
+  .portada .llave .llave .llave { padding-left: 32px; }
+  .llave .llave > svg { left: 0; width: 28px; }
+  .tema .llave a { padding: 8px 6px; }
+}

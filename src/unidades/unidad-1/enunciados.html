@@ -1,0 +1,1204 @@
+<!-- ==================================================================
+     CONTENIDO
+     Cada <article> es un enunciado:
+       .corto     lo que se lee en el mapa; *entre asteriscos* va resaltado
+       .completo  lo que se abre al pulsarlo, transcrito del PDF
+     Las fórmulas van en LaTeX: $...$ en el texto y \[...\] centradas.
+     Dentro de HTML, el signo < se escribe &lt;
+     ================================================================== -->
+<h1>Capítulo 1. Topología del espacio euclidiano</h1>
+  <section data-seccion="1.1">
+    <h2>El espacio euclidiano</h2>
+
+    <article id="espacio" data-tipo="definicion" data-pagina="2">
+      <h3>Espacio euclidiano</h3>
+      <p class="corto">*Espacio $\R^n$:* listas $x=(x_1,\dots,x_n)$ de números reales</p>
+      <div class="completo">
+$\R^n=\R\times\cdots\times\R$ ($n$ factores). Sus elementos son las listas $x=(x_1,\dots,x_n)$ de números reales; $x_i$ es la $i$-ésima coordenada de $x$. Se tiene $x=y$ si, y solo si, $x_1=y_1,\dots,x_n=y_n$.
+      </div>
+    </article>
+
+    <article id="suma" data-tipo="definicion" data-pagina="2">
+      <h3>Suma y producto por escalar</h3>
+      <p class="corto">*Suma:* $x+y=(x_1+y_1,\dots,x_n+y_n)$\\ *Por escalar:* $\alpha\cdot x=(\alpha x_1,\dots,\alpha x_n)$</p>
+      <div class="completo">
+Para $x,y\in\R^n$ y $\alpha\in\R$, \[ x+y=(x_1+y_1,\dots,x_n+y_n),\qquad \alpha\cdot x=(\alpha x_1,\dots,\alpha x_n). \]
+      </div>
+    </article>
+
+    <article id="origen" data-tipo="definicion" data-pagina="2">
+      <h3>Origen y opuesto</h3>
+      <p class="corto">*Origen:* $0=(0,\dots,0)$\\ *Opuesto:* $-x=(-x_1,\dots,-x_n)$</p>
+      <div class="completo">
+El origen es $0=(0,\dots,0)$. El opuesto (o simétrico) de $x$ es $-x=(-x_1,\dots,-x_n)$.
+      </div>
+    </article>
+
+    <article id="operaciones" data-tipo="propiedad" data-pagina="2">
+      <h3>Propiedades de las operaciones</h3>
+      <p class="corto">La suma es conmutativa y asociativa, con neutro $0$ y opuesto $-x$;\\ $\alpha(\beta x)=(\alpha\beta)x$, $1\cdot x=x$,\\ $(\alpha+\beta)x=\alpha x+\beta x$, $\alpha(x+y)=\alpha x+\alpha y$</p>
+      <div class="completo">
+Para cualesquiera $x,y,z\in\R^n$ y $\alpha,\beta\in\R$, \[ x+y=y+x,\quad x+0=x,\quad -x+x=0, \] \[ x+(y+z)=(x+y)+z,\quad \alpha(\beta x)=(\alpha\beta)x,\quad 1\cdot x=x, \] \[ (\alpha+\beta)x=\alpha x+\beta x,\quad \alpha(x+y)=\alpha x+\alpha y. \]
+      </div>
+    </article>
+
+    <article id="base" data-tipo="definicion" data-pagina="2">
+      <h3>Base canónica</h3>
+      <p class="corto">*Base canónica:* $e_1,\dots,e_n$, con $x=x_1e_1+\cdots+x_ne_n$</p>
+      <div class="completo">
+La base canónica de $\R^n$ está formada por los vectores $e_1=(1,0,\dots,0)$, $e_2=(0,1,0,\dots,0)$, $\dots$, $e_n=(0,\dots,0,1)$. Así, $x=x_1e_1+\cdots+x_ne_n$.
+      </div>
+    </article>
+
+    <article id="interno" data-tipo="definicion" data-pagina="2">
+      <h3>Producto interno</h3>
+      <p class="corto">*Producto interno:* $\langle x,y\rangle=x_1y_1+\cdots+x_ny_n$</p>
+      <div class="completo">
+El producto interno de $x$ por $y$ es el número real \[ \langle x,y\rangle=x_1y_1+\cdots+x_ny_n. \]
+      </div>
+    </article>
+
+    <article id="interno-propiedades" data-tipo="propiedad" data-pagina="2">
+      <h3>Propiedades del producto interno</h3>
+      <p class="corto">$\langle x,y\rangle=\langle y,x\rangle$, $\langle\alpha x,y\rangle=\alpha\langle x,y\rangle$,\\ $\langle x,y+z\rangle=\langle x,y\rangle+\langle x,z\rangle$,\\ $\langle x,x\rangle&gt;0$ si $x\neq0$</p>
+      <div class="completo">
+Para cualesquiera $x,y,z\in\R^n$ y $\alpha\in\R$, \[ \langle x,y\rangle=\langle y,x\rangle,\quad \langle x,y+z\rangle=\langle x,y\rangle+\langle x,z\rangle, \] \[ \langle\alpha x,y\rangle=\alpha\langle x,y\rangle,\quad \langle x,x\rangle&gt;0\text{ si }x\neq0. \] En consecuencia, $\langle x+y,z\rangle=\langle x,z\rangle+\langle y,z\rangle$, $\langle x,\alpha y\rangle=\alpha\langle x,y\rangle$ y $\langle x,0\rangle=0$.
+      </div>
+    </article>
+
+    <article id="ortogonales" data-tipo="definicion" data-pagina="2">
+      <h3>Vectores ortogonales</h3>
+      <p class="corto">*Ortogonales:* $x\perp y$ cuando $\langle x,y\rangle=0$</p>
+      <div class="completo">
+Los vectores $x,y\in\R^n$ son ortogonales, y se escribe $x\perp y$, cuando $\langle x,y\rangle=0$.
+      </div>
+    </article>
+
+    <article id="teorema-1-1-1" data-tipo="teorema" data-numero="1.1" data-pagina="2">
+      <h3>Componente ortogonal</h3>
+      <p class="corto">Si $x\neq0$, $z=y-\frac{\langle x,y\rangle}{\langle x,x\rangle}x$ es ortogonal a $x$</p>
+      <div class="completo">
+Sea $x\in\R^n$ no nulo. Para todo $y\in\R^n$, el vector \[ z=y-\frac{\langle x,y\rangle}{\langle x,x\rangle}x \] es ortogonal a $x$.
+      </div>
+    </article>
+
+    <article id="descomposicion" data-tipo="propiedad" data-pagina="3">
+      <h3>Descomposición ortogonal</h3>
+      <p class="corto">Si $x\neq0$: $y=\alpha x+z$ con $z\perp x$, de manera única, y $\alpha=\frac{\langle x,y\rangle}{\langle x,x\rangle}$</p>
+      <div class="completo">
+Dado $x\neq0$, todo $y\in\R^n$ se escribe de manera única como $y=\alpha x+z$ con $z\perp x$, y necesariamente $\alpha=\langle x,y\rangle/\langle x,x\rangle$.
+      </div>
+    </article>
+
+    <article id="proyeccion" data-tipo="definicion" data-pagina="3">
+      <h3>Proyección ortogonal</h3>
+      <p class="corto">*Proyección de $y$ sobre $x\neq0$:* $\frac{\langle x,y\rangle}{\langle x,x\rangle}x$</p>
+      <div class="completo">
+La proyección ortogonal de $y$ sobre (la recta que contiene a) $x\neq0$ es el vector $\dfrac{\langle x,y\rangle}{\langle x,x\rangle}x$.
+      </div>
+    </article>
+
+    <article id="norma" data-tipo="definicion" data-pagina="3">
+      <h3>Norma euclidiana</h3>
+      <p class="corto">*Norma euclidiana:*\\ $|x|=\sqrt{\langle x,x\rangle}=\sqrt{x_1^2+\cdots+x_n^2}$</p>
+      <div class="completo">
+La norma euclidiana (o longitud) de $x$ es \[ |x|=\sqrt{\langle x,x\rangle}=\sqrt{x_1^2+\cdots+x_n^2}. \]
+      </div>
+    </article>
+
+    <article id="unitario" data-tipo="definicion" data-pagina="3">
+      <h3>Vector unitario</h3>
+      <p class="corto">*Unitario:* $|x|=1$. Si $x\neq0$, $\frac{x}{|x|}$ es unitario</p>
+      <div class="completo">
+$x$ es unitario cuando $|x|=1$. Si $x\neq0$, entonces $u=x/|x|$ es unitario.
+      </div>
+    </article>
+
+    <article id="teorema-1-1-2" data-tipo="teorema" data-numero="1.2" data-pagina="3">
+      <h3>Pitágoras</h3>
+      <p class="corto">$x\perp y$ $\Rightarrow$ $|x+y|^2=|x|^2+|y|^2$</p>
+      <div class="completo">
+Si $x\perp y$, entonces $|x+y|^2=|x|^2+|y|^2$.
+      </div>
+    </article>
+
+    <article id="teorema-1-1-3" data-tipo="teorema" data-numero="1.3" data-pagina="3">
+      <h3>Desigualdad de Schwarz</h3>
+      <p class="corto">$|\langle x,y\rangle|\leq|x|\cdot|y|$,\\ con igualdad solo si uno es múltiplo del otro</p>
+      <div class="completo">
+Para cualesquiera $x,y\in\R^n$ se tiene $|\langle x,y\rangle|\leq|x|\cdot|y|$. La igualdad vale si, y solo si, uno de los vectores es múltiplo del otro.
+      </div>
+    </article>
+
+    <article id="norma-propiedades" data-tipo="propiedad" data-pagina="3">
+      <h3>Propiedades de la norma</h3>
+      <p class="corto">(1) $|x|\geq0$, y $|x|=0$ solo si $x=0$\\ (2) $|\alpha x|=|\alpha|\,|x|$\\ (3) $|x+y|\leq|x|+|y|$</p>
+      <div class="completo">
+\begin{enumerate}[label=(\arabic*)]
+  \item $|x|\geq0$, y $|x|=0$ solo cuando $x=0$.
+  \item $|\alpha x|=|\alpha|\,|x|$.
+  \item $|x+y|\leq|x|+|y|$.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="norma-general" data-tipo="definicion" data-pagina="3">
+      <h3>Norma (en general)</h3>
+      <p class="corto">*Norma en general:* función $\R^n\to\R$ que cumple (1), (2) y (3)</p>
+      <div class="completo">
+Una norma en $\R^n$ es cualquier función $\R^n\to\R$ que asocie a cada $x$ un número $|x|$ con las tres propiedades anteriores.
+      </div>
+    </article>
+
+    <article id="normas" data-tipo="definicion" data-pagina="3">
+      <h3>Norma del máximo y norma de la suma</h3>
+      <p class="corto">*Del máximo:* $|x|_M=\max\{|x_1|,\dots,|x_n|\}$\\ *De la suma:* $|x|_S=|x_1|+\cdots+|x_n|$</p>
+      <div class="completo">
+\[ |x|_M=\max\{|x_1|,\dots,|x_n|\},\qquad |x|_S=|x_1|+\cdots+|x_n|. \]
+      </div>
+    </article>
+
+    <article id="normas-comparacion" data-tipo="propiedad" data-pagina="3">
+      <h3>Comparación de las tres normas</h3>
+      <p class="corto">$|x|_M\leq|x|\leq|x|_S\leq n\cdot|x|_M$</p>
+      <div class="completo">
+Para todo $x\in\R^n$, si $|x|$ es la norma euclidiana, \[ |x|_M\leq|x|\leq|x|_S\leq n\cdot|x|_M. \]
+      </div>
+    </article>
+
+    <article id="normas-diferencia" data-tipo="propiedad" data-pagina="3">
+      <h3>Diferencia de normas</h3>
+      <p class="corto">En toda norma: $\left||x|-|y|\right|\leq|x-y|$</p>
+      <div class="completo">
+Para toda norma vale $\left||x|-|y|\right|\leq|x-y|$.
+      </div>
+    </article>
+
+    <article id="distancia" data-tipo="definicion" data-pagina="3">
+      <h3>Distancia entre dos puntos</h3>
+      <p class="corto">*Distancia:* $d(x,y)=|x-y|$</p>
+      <div class="completo">
+\[ d(x,y)=|x-y|=\sqrt{(x_1-y_1)^2+\cdots+(x_n-y_n)^2}. \]
+      </div>
+    </article>
+
+    <article id="distancia-propiedades" data-tipo="propiedad" data-pagina="3">
+      <h3>Propiedades de la distancia</h3>
+      <p class="corto">(1) $d(x,y)\geq0$, y es $0$ solo si $x=y$\\ (2) $d(x,y)=d(y,x)$\\ (3) $d(x,z)\leq d(x,y)+d(y,z)$</p>
+      <div class="completo">
+\begin{enumerate}[label=(\arabic*)]
+  \item $d(x,y)\geq0$, con $d(x,y)=0$ si, y solo si, $x=y$.
+  \item $d(x,y)=d(y,x)$.
+  \item $d(x,z)\leq d(x,y)+d(y,z)$ (desigualdad triangular).
+\end{enumerate}
+      </div>
+    </article>
+  </section>
+  <section data-seccion="1.2">
+    <h2>Bolas y conjuntos acotados</h2>
+
+    <article id="bola-abierta" data-tipo="definicion" data-pagina="3">
+      <h3>Bola abierta</h3>
+      <p class="corto">*Bola abierta:* $B(a;r)=\{x\in\R^n;\ |x-a|&lt;r\}$</p>
+      <div class="completo">
+La bola abierta de centro $a\in\R^n$ y radio $r&gt;0$ es \[ B(a;r)=\{x\in\R^n;\ |x-a|&lt;r\}. \]
+      </div>
+    </article>
+
+    <article id="bola-cerrada" data-tipo="definicion" data-pagina="3">
+      <h3>Bola cerrada</h3>
+      <p class="corto">*Bola cerrada:* $B[a;r]=\{x\in\R^n;\ |x-a|\leq r\}$</p>
+      <div class="completo">
+La bola cerrada (o disco $n$-dimensional) de centro $a$ y radio $r$ es \[ B[a;r]=\{x\in\R^n;\ |x-a|\leq r\}. \] $B[0;1]$ es el disco unitario de $\R^n$.
+      </div>
+    </article>
+
+    <article id="esfera" data-tipo="definicion" data-pagina="4">
+      <h3>Esfera</h3>
+      <p class="corto">*Esfera:* $S[a;r]=\{x\in\R^n;\ |x-a|=r\}$\\ $B[a;r]=B(a;r)\cup S[a;r]$</p>
+      <div class="completo">
+La esfera de centro $a$ y radio $r$ es \[ S[a;r]=\{x\in\R^n;\ |x-a|=r\}. \] Se cumple $B[a;r]=B(a;r)\cup S[a;r]$.
+      </div>
+    </article>
+
+    <article id="esfera-unitaria" data-tipo="definicion" data-pagina="4">
+      <h3>Esfera unitaria</h3>
+      <p class="corto">*Esfera unitaria:* $S^{n-1}=\{x\in\R^n;\ |x|=1\}$</p>
+      <div class="completo">
+La esfera unitaria de dimensión $n-1$ es \[ S^{n-1}=\{x\in\R^n;\ |x|=1\}. \] Para $n=2$, $S^1$ es la circunferencia de centro $0$ y radio $1$.
+      </div>
+    </article>
+
+    <article id="bola-forma" data-tipo="propiedad" data-pagina="4">
+      <h3>La forma de la bola depende de la norma</h3>
+      <p class="corto">La forma de bolas y esferas depende de la norma</p>
+      <div class="completo">
+La forma geométrica de las bolas y esferas en $\R^n$ depende de la norma que se considere.
+      </div>
+    </article>
+
+    <article id="bola-inclusion" data-tipo="propiedad" data-pagina="4">
+      <h3>Inclusión entre bolas de normas distintas</h3>
+      <p class="corto">$B'_M\subset B_S\subset B\subset B_M$, todas de centro $a$ y radio $r$, salvo $B'_M$, de radio $\frac{r}{n}$</p>
+      <div class="completo">
+Sean $B$, $B_M$ y $B_S$ las bolas de centro $a$ y radio $r$ en las normas euclidiana, del máximo y de la suma, y sea $B'_M$ la bola de centro $a$ y radio $r/n$ en la norma del máximo. Entonces \[ B'_M\subset B_S\subset B\subset B_M. \]
+      </div>
+    </article>
+
+    <article id="acotado" data-tipo="definicion" data-pagina="4">
+      <h3>Conjunto acotado</h3>
+      <p class="corto">*$X$ acotado:* $X\subset B[a;r]$ para alguna bola; es decir, $|x|\leq k$ para todo $x\in X$</p>
+      <div class="completo">
+$X\subset\R^n$ es acotado cuando está contenido en alguna bola $B[a;r]$. Equivale a que exista $k&gt;0$ tal que $|x|\leq k$ para todo $x\in X$.
+      </div>
+    </article>
+
+    <article id="bola-origen" data-tipo="propiedad" data-pagina="4">
+      <h3>Toda bola cabe en una centrada en el origen</h3>
+      <p class="corto">$B[a;r]\subset B[0;\,r+|a|]$</p>
+      <div class="completo">
+$B[a;r]\subset B[0;\,r+|a|]$.
+      </div>
+    </article>
+
+    <article id="aplicacion-acotada" data-tipo="definicion" data-pagina="4">
+      <h3>Aplicación acotada</h3>
+      <p class="corto">*$f$ acotada en $X$:* $f(X)$ es un conjunto acotado</p>
+      <div class="completo">
+$f\colon X\to\R^n$ es acotada en $X\subset\R^m$ cuando $f(X)$ es un conjunto acotado: existe $c&gt;0$ tal que $|f(x)|\leq c$ para todo $x\in X$.
+      </div>
+    </article>
+
+    <article id="recta" data-tipo="definicion" data-pagina="4">
+      <h3>Recta y segmento</h3>
+      <p class="corto">*Recta:* $ab=\{(1-t)a+tb;\ t\in\R\}$\\ *Segmento:* $[a,b]$, con $0\leq t\leq1$</p>
+      <div class="completo">
+Dados $a\neq b$ en $\R^n$, la recta que los une y el segmento de extremos $a,b$ son \[ ab=\{(1-t)a+tb;\ t\in\R\},\qquad [a,b]=\{(1-t)a+tb;\ 0\leq t\leq1\}. \]
+      </div>
+    </article>
+
+    <article id="convexo" data-tipo="definicion" data-pagina="4">
+      <h3>Conjunto convexo</h3>
+      <p class="corto">*$X$ convexo:* si $a,b\in X$, entonces $[a,b]\subset X$</p>
+      <div class="completo">
+$X\subset\R^n$ es convexo cuando contiene el segmento que une dos cualesquiera de sus puntos: \[ a,b\in X,\ 0\leq t\leq1\ \Rightarrow\ (1-t)a+tb\in X. \]
+      </div>
+    </article>
+  </section>
+  <section data-seccion="1.3">
+    <h2>Conjuntos abiertos</h2>
+
+    <article id="interior" data-tipo="definicion" data-pagina="4">
+      <h3>Punto interior e interior de un conjunto</h3>
+      <p class="corto">*Interior:* $a\in\text{int.}X$ si $B(a;r)\subset X$ para algún $r&gt;0$</p>
+      <div class="completo">
+$a\in X$ es interior a $X$ cuando $B(a;r)\subset X$ para algún $r&gt;0$. El interior $\text{int.}X$ es el conjunto de los puntos interiores a $X$; siempre $\text{int.}X\subset X$.
+      </div>
+    </article>
+
+    <article id="vecindad" data-tipo="definicion" data-pagina="4">
+      <h3>Vecindad</h3>
+      <p class="corto">*$X$ vecindad de $a$:* $a\in\text{int.}X$</p>
+      <div class="completo">
+$X$ es una vecindad de $a$ cuando $a\in\text{int.}X$.
+      </div>
+    </article>
+
+    <article id="abierto" data-tipo="definicion" data-pagina="4">
+      <h3>Conjunto abierto</h3>
+      <p class="corto">*$A$ abierto:* $A=\text{int.}A$</p>
+      <div class="completo">
+$A\subset\R^n$ es abierto cuando todos sus puntos son interiores, es decir, $A=\text{int.}A$.
+      </div>
+    </article>
+
+    <article id="frontera" data-tipo="definicion" data-pagina="4">
+      <h3>Frontera</h3>
+      <p class="corto">*Frontera:* $x\in\text{fr.}X$ si toda bola de centro $x$ tiene puntos de $X$ y de $\R^n-X$</p>
+      <div class="completo">
+$\text{fr.}X$ es el conjunto de los $x\in\R^n$ tales que toda bola de centro $x$ contiene puntos de $X$ y puntos de $\R^n-X$.
+      </div>
+    </article>
+
+    <article id="teorema-1-1" data-tipo="teorema" data-numero="1" data-pagina="4">
+      <h3></h3>
+      <p class="corto">(a) $A_1,A_2$ abiertos $\Rightarrow$ $A_1\cap A_2$ abierto\\ (b) Toda unión $\bigcup_{\lambda\in L}A_\lambda$ de abiertos es abierta</p>
+      <div class="completo">
+\begin{enumerate}[label=(\alph*)]
+  \item Si $A_1,A_2$ son abiertos en $\R^n$, entonces $A_1\cap A_2$ es abierto.
+  \item Si $(A_\lambda)_{\lambda\in L}$ es una familia arbitraria de conjuntos abiertos $A_\lambda\subset\R^n$, entonces la unión $A=\bigcup_{\lambda\in L}A_\lambda$ es un conjunto abierto.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="abiertos-interseccion" data-tipo="propiedad" data-pagina="4">
+      <h3>Intersecciones de abiertos</h3>
+      <p class="corto">Intersección finita de abiertos: abierta. Infinita: puede no serlo</p>
+      <div class="completo">
+La intersección $A_1\cap\cdots\cap A_k$ de un número finito de abiertos es un conjunto abierto. La intersección de infinitos abiertos puede no ser abierta.
+      </div>
+    </article>
+
+    <article id="abierto-en" data-tipo="definicion" data-pagina="4">
+      <h3>Conjunto abierto en $X$</h3>
+      <p class="corto">*$A$ abierto en $X$:* cada $a\in A$ tiene una bola con $B(a;r)\cap X\subset A$</p>
+      <div class="completo">
+$A\subset X$ es abierto en $X$ cuando para cada $a\in A$ hay una bola $B(a;r)$ tal que $B(a;r)\cap X\subset A$.
+      </div>
+    </article>
+
+    <article id="abierto-en-caracterizacion" data-tipo="propiedad" data-pagina="4">
+      <h3>Caracterización de los abiertos en $X$</h3>
+      <p class="corto">$A$ abierto en $X$ $\Leftrightarrow$ $A=U\cap X$, con $U$ abierto en $\R^n$</p>
+      <div class="completo">
+$A\subset X$ es abierto en $X$ si, y solo si, $A=U\cap X$ con $U$ abierto en $\R^n$.
+      </div>
+    </article>
+  </section>
+  <section data-seccion="1.4">
+    <h2>Sucesiones en $\R^n$</h2>
+
+    <article id="sucesion" data-tipo="definicion" data-pagina="5">
+      <h3>Sucesión</h3>
+      <p class="corto">*Sucesión:* $x\colon\N\to\R^n$, $x_k=(x_{k1},\dots,x_{kn})$</p>
+      <div class="completo">
+Una sucesión en $\R^n$ es una función $x\colon\N\to\R^n$, que asocia a cada $k\in\N$ un punto $x_k=(x_{k1},x_{k2},\dots,x_{kn})$. Se denota $(x_k)$, y equivale a dar las $n$ sucesiones de números reales formadas por sus coordenadas.
+      </div>
+    </article>
+
+    <article id="sucesion-acotada" data-tipo="definicion" data-pagina="5">
+      <h3>Sucesión acotada</h3>
+      <p class="corto">*Acotada:* $|x_k|\leq c$ para todo $k\in\N$</p>
+      <div class="completo">
+$(x_k)$ es acotada cuando una bola contiene todos sus términos: existe $c&gt;0$ tal que $|x_k|\leq c$ para todo $k\in\N$.
+      </div>
+    </article>
+
+    <article id="sucesion-coordenadas" data-tipo="propiedad" data-pagina="5">
+      <h3>Acotación por coordenadas</h3>
+      <p class="corto">$(x_k)$ acotada $\Leftrightarrow$ lo es cada sucesión de coordenadas</p>
+      <div class="completo">
+$(x_k)$ es acotada si, y solo si, lo es cada sucesión de coordenadas $(x_{ki})_{k\in\N}$, $i=1,\dots,n$. No depende de cuál de las tres normas se use.
+      </div>
+    </article>
+
+    <article id="subsucesion" data-tipo="definicion" data-pagina="5">
+      <h3>Subsucesión</h3>
+      <p class="corto">*Subsucesión:* $(x_k)_{k\in\N'}$, con $\N'\subset\N$ infinito</p>
+      <div class="completo">
+Una subsucesión de $(x_k)$ es la restricción de esta sucesión a un subconjunto infinito $\N'=\{k_1&lt;\cdots&lt;k_m&lt;\cdots\}\subset\N$. Se denota $(x_k)_{k\in\N'}$ o $(x_{k_m})_{m\in\N}$.
+      </div>
+    </article>
+
+    <article id="limite" data-tipo="definicion" data-pagina="5">
+      <h3>Límite de una sucesión</h3>
+      <p class="corto">*$\lim x_k=a$:* para todo $\varepsilon&gt;0$ existe $k_0\in\N$ con $k&gt;k_0$ $\Rightarrow$ $|x_k-a|&lt;\varepsilon$</p>
+      <div class="completo">
+$\lim x_k=a$ cuando para todo $\varepsilon&gt;0$ existe $k_0\in\N$ tal que $k&gt;k_0\Rightarrow|x_k-a|&lt;\varepsilon$, es decir, $x_k\in B(a;\varepsilon)$.
+      </div>
+    </article>
+
+    <article id="limite-formas" data-tipo="propiedad" data-pagina="5">
+      <h3>Formas equivalentes del límite</h3>
+      <p class="corto">$\lim x_k=a$ $\Leftrightarrow$ $\lim|x_k-a|=0$ $\Leftrightarrow$ toda bola de centro $a$ contiene todos los $x_k$ salvo un número finito</p>
+      <div class="completo">
+$\lim x_k=a$ si, y solo si, $\lim|x_k-a|=0$; si, y solo si, toda bola de centro $a$ contiene todos los $x_k$ salvo para un número finito de valores de $k$.
+      </div>
+    </article>
+
+    <article id="convergente" data-tipo="definicion" data-pagina="5">
+      <h3>Sucesión convergente</h3>
+      <p class="corto">*Convergente:* existe $a=\lim x_k$</p>
+      <div class="completo">
+Una sucesión $(x_k)$ en $\R^n$ es convergente cuando existe $a=\lim x_k$.
+      </div>
+    </article>
+
+    <article id="convergente-propiedades" data-tipo="propiedad" data-pagina="5">
+      <h3>Propiedades de las convergentes</h3>
+      <p class="corto">Convergente $\Rightarrow$ acotada, y sus subsucesiones van al mismo límite</p>
+      <div class="completo">
+Toda sucesión convergente es acotada. Toda subsucesión de una convergente converge al mismo límite. La existencia y el valor del límite no dependen de cuál de las tres normas usuales se use.
+      </div>
+    </article>
+
+    <article id="teorema-1-2" data-tipo="teorema" data-numero="2" data-pagina="5">
+      <h3></h3>
+      <p class="corto">$\lim x_k=a$ $\Leftrightarrow$ $\lim_{k\to\infty}x_{ki}=a_i$ para $i=1,\dots,n$</p>
+      <div class="completo">
+La sucesión $(x_k)$ en $\R^n$ converge al punto $a=(a_1,\dots,a_n)$ si, y solo si, para cada $i=1,\dots,n$ se tiene $\lim_{k\to\infty}x_{ki}=a_i$.
+      </div>
+    </article>
+
+    <article id="corolario-1-1" data-tipo="corolario" data-numero="1" data-pagina="5">
+      <h3></h3>
+      <p class="corto">Si $x_k\to a$, $y_k\to b$ y $\alpha_k\to\alpha$:\\ $\lim(x_k+y_k)=a+b$, $\lim\alpha_kx_k=\alpha a$</p>
+      <div class="completo">
+Si $\lim x_k=a$ y $\lim y_k=b$ en $\R^n$, y $\lim\alpha_k=\alpha$ en $\R$, entonces $\lim(x_k+y_k)=a+b$ y $\lim\alpha_kx_k=\alpha a$.
+      </div>
+    </article>
+
+    <article id="limite-interno" data-tipo="propiedad" data-pagina="5">
+      <h3>Límite del producto interno y de la norma</h3>
+      <p class="corto">Y también $\lim\langle x_k,y_k\rangle=\langle a,b\rangle$, $\lim|x_k|=|a|$</p>
+      <div class="completo">
+En las mismas condiciones, $\lim\langle x_k,y_k\rangle=\langle a,b\rangle$ y $\lim|x_k|=|a|$, cualquiera que sea la norma.
+      </div>
+    </article>
+
+    <article id="teorema-1-3" data-tipo="teorema" data-numero="3" data-pagina="5">
+      <h3>Bolzano--Weierstrass</h3>
+      <p class="corto">Toda sucesión acotada en $\R^n$ posee una subsucesión convergente</p>
+      <div class="completo">
+Toda sucesión acotada en $\R^n$ posee una subsucesión convergente.
+      </div>
+    </article>
+
+    <article id="cauchy" data-tipo="definicion" data-pagina="5">
+      <h3>Sucesión de Cauchy</h3>
+      <p class="corto">*De Cauchy:* para todo $\varepsilon&gt;0$ existe $k_0\in\N$ con $k,r&gt;k_0$ $\Rightarrow$ $|x_k-x_r|&lt;\varepsilon$</p>
+      <div class="completo">
+$(x_k)$ es de Cauchy cuando para todo $\varepsilon&gt;0$ existe $k_0\in\N$ tal que $k,r&gt;k_0\Rightarrow|x_k-x_r|&lt;\varepsilon$. Equivale a $\lim_{k,r\to\infty}|x_k-x_r|=0$.
+      </div>
+    </article>
+
+    <article id="cauchy-acotada" data-tipo="propiedad" data-pagina="5">
+      <h3>Las sucesiones de Cauchy son acotadas</h3>
+      <p class="corto">De Cauchy $\Rightarrow$ acotada</p>
+      <div class="completo">
+Toda sucesión de Cauchy $(x_k)$ es acotada. Además, si $(x_r)_{r\in\N'}$ es una subsucesión de $(x_k)$, entonces $\lim_{k\in\N,\,r\in\N'}|x_k-x_r|=0$.
+      </div>
+    </article>
+
+    <article id="teorema-1-4" data-tipo="teorema" data-numero="4" data-pagina="5">
+      <h3>Criterio de Cauchy</h3>
+      <p class="corto">En $\R^n$: convergente $\Leftrightarrow$ de Cauchy</p>
+      <div class="completo">
+Una sucesión en $\R^n$ converge si, y solo si, es una sucesión de Cauchy.
+      </div>
+    </article>
+  </section>
+  <section data-seccion="1.5">
+    <h2>Conjuntos cerrados</h2>
+
+    <article id="adherente" data-tipo="definicion" data-pagina="5">
+      <h3>Punto adherente</h3>
+      <p class="corto">*$a$ adherente a $X$:* $a=\lim x_k$ con $x_k\in X$</p>
+      <div class="completo">
+$a$ es adherente a $X\subset\R^n$ cuando existe una sucesión de puntos $x_k\in X$ con $\lim x_k=a$.
+      </div>
+    </article>
+
+    <article id="cierre" data-tipo="definicion" data-pagina="5">
+      <h3>Cierre (clausura)</h3>
+      <p class="corto">*Cierre $\overline{X}$:* todos los puntos adherentes a $X$</p>
+      <div class="completo">
+$\overline{X}$ es el conjunto de todos los puntos adherentes a $X$.
+      </div>
+    </article>
+
+    <article id="cerrado" data-tipo="definicion" data-pagina="6">
+      <h3>Conjunto cerrado</h3>
+      <p class="corto">*$F$ cerrado:* $\overline{F}=F$</p>
+      <div class="completo">
+$F\subset\R^n$ es cerrado cuando $\overline{F}=F$: el límite de toda sucesión convergente de puntos de $F$ está en $F$.
+      </div>
+    </article>
+
+    <article id="cierre-propiedades" data-tipo="propiedad" data-pagina="6">
+      <h3>Propiedades del cierre</h3>
+      <p class="corto">$X\subset\overline{X}$. Si $X\subset Y$, entonces $\overline{X}\subset\overline{Y}$</p>
+      <div class="completo">
+$X\subset\overline{X}$. Si $X\subset Y$, entonces $\overline{X}\subset\overline{Y}$.
+      </div>
+    </article>
+
+    <article id="teorema-1-5" data-tipo="teorema" data-numero="5" data-pagina="6">
+      <h3></h3>
+      <p class="corto">(a) $a\in\overline{X}$ $\Leftrightarrow$ toda bola de centro $a$ tiene algún punto de $X$\\ (b) $F$ cerrado $\Leftrightarrow$ $\R^n-F$ abierto\\ (c) $\overline{\overline{X}}=\overline{X}$: el cierre es cerrado</p>
+      <div class="completo">
+\begin{enumerate}[label=(\alph*)]
+  \item El punto $a$ es adherente al conjunto $X\subset\R^n$ si, y solo si, toda bola de centro $a$ contiene algún punto de $X$.
+  \item Un conjunto $F\subset\R^n$ es cerrado si, y solo si, su complemento $\R^n-F$ es abierto. Equivalentemente, $A\subset\R^n$ es abierto si, y solo si, $\R^n-A$ es cerrado.
+  \item El cierre de cualquier conjunto $X\subset\R^n$ es cerrado, es decir, $\overline{\overline{X}}=\overline{X}$.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="distancia-conjunto" data-tipo="definicion" data-pagina="6">
+      <h3>Distancia de un punto a un conjunto</h3>
+      <p class="corto">*Distancia a un conjunto:*\\ $d(a,X)=\inf\{|x-a|;\ x\in X\}$</p>
+      <div class="completo">
+La distancia del punto $a\in\R^n$ al conjunto $X\subset\R^n$ es \[ d(a,X)=\inf\{|x-a|;\ x\in X\}. \]
+      </div>
+    </article>
+
+    <article id="distancia-cierre" data-tipo="propiedad" data-pagina="6">
+      <h3>La distancia se alcanza en el cierre</h3>
+      <p class="corto">Existe $x_0\in\overline{X}$ con $d(a,X)=|x_0-a|$</p>
+      <div class="completo">
+Existe $x_0\in\overline{X}$ tal que $d(a,X)=|x_0-a|$. Si $X$ es cerrado, $x_0\in X$.
+      </div>
+    </article>
+
+    <article id="teorema-1-6" data-tipo="teorema" data-numero="6" data-pagina="6">
+      <h3></h3>
+      <p class="corto">$F$ cerrado $\Rightarrow$ existe $x_0\in F$ con $|x_0-a|\leq|x-a|$ para todo $x\in F$</p>
+      <div class="completo">
+Sea $F\subset\R^n$ cerrado. Dado cualquier $a\in\R^n$, existe (al menos un) $x_0\in F$ tal que $|x_0-a|\leq|x-a|$ para todo $x\in F$. Es decir, $d(a,F)=|x_0-a|$.
+      </div>
+    </article>
+
+    <article id="denso" data-tipo="definicion" data-pagina="6">
+      <h3>Conjunto denso</h3>
+      <p class="corto">*$X$ denso en $Y$:* $X\subset Y$ y $\overline{X}=Y$</p>
+      <div class="completo">
+Si $X\subset Y\subset\R^n$, se dice que $X$ es denso en $Y$ cuando $\overline{X}=Y$.
+      </div>
+    </article>
+
+    <article id="acumulacion" data-tipo="definicion" data-pagina="6">
+      <h3>Punto de acumulación</h3>
+      <p class="corto">*De acumulación:* toda bola de centro $a$ tiene un punto de $X$ distinto de $a$</p>
+      <div class="completo">
+$a\in\R^n$ es punto de acumulación de $X$ cuando toda bola de centro $a$ contiene algún punto de $X$ diferente de $a$, es decir, $a\in\overline{X-\{a\}}$. Puede pertenecer a $X$ o no.
+      </div>
+    </article>
+
+    <article id="aislado" data-tipo="definicion" data-pagina="6">
+      <h3>Punto aislado y conjunto discreto</h3>
+      <p class="corto">*Aislado:* $B(a;r)\cap X=\{a\}$ para algún $r&gt;0$\\ *Discreto:* todos sus puntos son aislados</p>
+      <div class="completo">
+$a\in X$ es aislado cuando no es de acumulación de $X$: existe $r&gt;0$ tal que $B(a;r)\cap X=\{a\}$. $X$ es discreto cuando todos sus puntos son aislados.
+      </div>
+    </article>
+
+    <article id="teorema-1-7" data-tipo="teorema" data-numero="7" data-pagina="6">
+      <h3></h3>
+      <p class="corto">Son equivalentes:\\ (1) $a$ es de acumulación de $X$\\ (2) $a=\lim x_k$, con $x_k\in X-\{a\}$\\ (3) toda bola de centro $a$ contiene infinitos puntos de $X$</p>
+      <div class="completo">
+Dados un punto $a$ y un subconjunto $X$ de $\R^n$, son equivalentes: \begin{enumerate}[label=(\arabic*)]
+  \item $a$ es punto de acumulación de $X$;
+  \item $a$ es límite de una sucesión de puntos $x_k\in X-\{a\}$;
+  \item toda bola de centro $a$ contiene una infinidad de puntos de $X$.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="teorema-1-8" data-tipo="teorema" data-numero="8" data-pagina="6">
+      <h3></h3>
+      <p class="corto">$X$ infinito y acotado $\Rightarrow$ $X$ tiene algún punto de acumulación</p>
+      <div class="completo">
+Todo subconjunto infinito y acotado $X\subset\R^n$ admite al menos un punto de acumulación.
+      </div>
+    </article>
+
+    <article id="teorema-1-9" data-tipo="teorema" data-numero="9" data-pagina="6">
+      <h3></h3>
+      <p class="corto">(a) $F_1,F_2$ cerrados $\Rightarrow$ $F_1\cup F_2$ cerrado\\ (b) Toda intersección $\bigcap_{\lambda\in L}F_\lambda$ de cerrados es cerrada</p>
+      <div class="completo">
+\begin{enumerate}[label=(\alph*)]
+  \item Si $F_1$ y $F_2$ son subconjuntos cerrados de $\R^n$, entonces $F_1\cup F_2$ es cerrado.
+  \item Si $(F_\lambda)_{\lambda\in L}$ es una familia arbitraria de conjuntos cerrados, entonces la intersección $F=\bigcap_{\lambda\in L}F_\lambda$ es un conjunto cerrado.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="cerrados-union" data-tipo="propiedad" data-pagina="6">
+      <h3>Uniones de cerrados</h3>
+      <p class="corto">Unión finita de cerrados: cerrada. Infinita: puede no serlo</p>
+      <div class="completo">
+La unión $F_1\cup\cdots\cup F_k$ de un número finito de cerrados es un conjunto cerrado. La unión de infinitos cerrados puede no ser cerrada.
+      </div>
+    </article>
+
+    <article id="cierre-acumulacion" data-tipo="propiedad" data-pagina="6">
+      <h3>Cierre y puntos de acumulación</h3>
+      <p class="corto">$\overline{X}$ es $X$ más sus puntos de acumulación</p>
+      <div class="completo">
+$\overline{X}$ se obtiene agregando a $X$ los puntos de acumulación que no le pertenezcan.
+      </div>
+    </article>
+
+    <article id="cerrado-en" data-tipo="definicion" data-pagina="6">
+      <h3>Conjunto cerrado en $X$</h3>
+      <p class="corto">*$F$ cerrado en $X$:* $F=\overline{F}\cap X$</p>
+      <div class="completo">
+$F\subset X$ es cerrado en $X$ cuando contiene todos sus puntos adherentes que pertenecen a $X$: $F=\overline{F}\cap X$.
+      </div>
+    </article>
+
+    <article id="cerrado-en-caracterizacion" data-tipo="propiedad" data-pagina="6">
+      <h3>Caracterización de los cerrados en $X$</h3>
+      <p class="corto">$F$ cerrado en $X$ $\Leftrightarrow$ $F=G\cap X$, con $G$ cerrado en $\R^n$ $\Leftrightarrow$ $X-F$ abierto en $X$</p>
+      <div class="completo">
+Sean $F,A\subset X\subset\R^n$. \begin{enumerate}[label=(\arabic*)]
+  \item $F$ es cerrado en $X$ si, y solo si, $F=G\cap X$ con $G$ cerrado en $\R^n$.
+  \item $F$ es cerrado en $X$ si, y solo si, $X-F$ es abierto en $X$.
+  \item $A$ es abierto en $X$ si, y solo si, $X-A$ es cerrado en $X$.
+\end{enumerate}
+      </div>
+    </article>
+  </section>
+  <section data-seccion="1.6">
+    <h2>Conjuntos compactos</h2>
+
+    <article id="compacto" data-tipo="definicion" data-pagina="7">
+      <h3>Conjunto compacto</h3>
+      <p class="corto">*Compacto:* acotado y cerrado</p>
+      <div class="completo">
+$X\subset\R^n$ es compacto cuando es acotado y cerrado.
+      </div>
+    </article>
+
+    <article id="teorema-1-10" data-tipo="teorema" data-numero="10" data-pagina="7">
+      <h3></h3>
+      <p class="corto">$K$ compacto $\Leftrightarrow$ toda sucesión en $K$ posee una subsucesión que converge a un punto de $K$</p>
+      <div class="completo">
+Para $K\subset\R^n$ son equivalentes: \begin{enumerate}[label=(\arabic*)]
+  \item $K$ es compacto;
+  \item toda sucesión de puntos $x_k\in K$ posee una subsucesión que converge a un punto de $K$.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="distancia-dos" data-tipo="definicion" data-pagina="7">
+      <h3>Distancia entre dos conjuntos</h3>
+      <p class="corto">*Distancia entre conjuntos:*\\ $d(X,Y)=\inf\{|x-y|;\ x\in X,\ y\in Y\}$</p>
+      <div class="completo">
+La distancia entre los conjuntos $X,Y\subset\R^n$ es \[ d(X,Y)=\inf\{|x-y|;\ x\in X,\ y\in Y\}. \]
+      </div>
+    </article>
+
+    <article id="teorema-1-11" data-tipo="teorema" data-numero="11" data-pagina="7">
+      <h3></h3>
+      <p class="corto">$K$ compacto y $F$ cerrado $\Rightarrow$ existen $x_0\in K$, $y_0\in F$ con $|x_0-y_0|\leq|x-y|$ para todo $x\in K$, $y\in F$</p>
+      <div class="completo">
+Sean $K\subset\R^n$ compacto y $F\subset\R^n$ cerrado. Existen $x_0\in K$ e $y_0\in F$ tales que $|x_0-y_0|\leq|x-y|$ para cualesquiera $x\in K$ e $y\in F$.
+      </div>
+    </article>
+
+    <article id="corolario-1-2" data-tipo="corolario" data-numero="2" data-pagina="7">
+      <h3></h3>
+      <p class="corto">$K\subset U$, $K$ compacto, $U$ abierto $\Rightarrow$ existe $\varepsilon&gt;0$ con $B(x;\varepsilon)\subset U$ para todo $x\in K$</p>
+      <div class="completo">
+Sean $K\subset U\subset\R^n$ con $K$ compacto y $U$ abierto. Existe $\varepsilon&gt;0$ tal que toda bola $B(x;\varepsilon)$ con centro en un punto $x\in K$ está contenida en $U$.
+      </div>
+    </article>
+
+    <article id="teorema-1-12" data-tipo="teorema" data-numero="12" data-pagina="7">
+      <h3>Cantor</h3>
+      <p class="corto">$K_1\supset K_2\supset\cdots$ compactos no vacíos $\Rightarrow$ $\bigcap_{k=1}^{\infty}K_k\neq\varnothing$</p>
+      <div class="completo">
+Sea $K_1\supset K_2\supset\cdots\supset K_k\supset\cdots$ una sucesión decreciente de compactos no vacíos en $\R^n$. Existe al menos un punto $a\in\R^n$ que pertenece a todos los $K_k$. En otros términos, \[ \bigcap_{k=1}^{\infty}K_k\neq\varnothing. \]
+      </div>
+    </article>
+
+    <article id="cubrimiento" data-tipo="definicion" data-pagina="7">
+      <h3>Cubrimiento</h3>
+      <p class="corto">*Cubrimiento de $X$:* familia con $X\subset\bigcup_{\lambda\in L}C_\lambda$; abierto si cada $C_\lambda$ lo es, finito si $L$ lo es</p>
+      <div class="completo">
+Un cubrimiento del conjunto $X\subset\R^n$ es una familia $(C_\lambda)_{\lambda\in L}$ de subconjuntos $C_\lambda\subset\R^n$ tal que $X\subset\bigcup_{\lambda\in L}C_\lambda$. Es abierto cuando todos los $C_\lambda$ son abiertos, y finito cuando $L$ es un conjunto finito.
+      </div>
+    </article>
+
+    <article id="subcubrimiento" data-tipo="definicion" data-pagina="7">
+      <h3>Subcubrimiento</h3>
+      <p class="corto">*Subcubrimiento:* $(C_\lambda)_{\lambda\in L'}$, $L'\subset L$, que todavía cubre $X$</p>
+      <div class="completo">
+Un subcubrimiento es una subfamilia $(C_\lambda)_{\lambda\in L'}$, con $L'\subset L$, tal que todavía $X\subset\bigcup_{\lambda\in L'}C_\lambda$.
+      </div>
+    </article>
+
+    <article id="teorema-1-13" data-tipo="teorema" data-numero="13" data-pagina="7">
+      <h3>Borel--Lebesgue</h3>
+      <p class="corto">Todo cubrimiento abierto de un compacto admite un subcubrimiento finito</p>
+      <div class="completo">
+Todo cubrimiento abierto $K\subset\bigcup A_\lambda$ de un compacto $K\subset\R^n$ admite un subcubrimiento finito $K\subset A_{\lambda_1}\cup\cdots\cup A_{\lambda_k}$.
+      </div>
+    </article>
+
+    <article id="diametro" data-tipo="definicion" data-pagina="7">
+      <h3>Diámetro</h3>
+      <p class="corto">*Diámetro:* $\text{diam.}X=\sup\{|x-y|;\ x,y\in X\}$</p>
+      <div class="completo">
+El diámetro de un conjunto acotado $X\subset\R^n$ es \[ \text{diam.}X=\sup\{|x-y|;\ x,y\in X\}. \] Si $\text{diam.}X=d$ y $x\in X$, entonces $X\subset B[x;d]$.
+      </div>
+    </article>
+
+    <article id="cubo" data-tipo="definicion" data-pagina="7">
+      <h3>Cubo de arista $\alpha$</h3>
+      <p class="corto">*Cubo de arista $\alpha$:* $C=\prod_{i=1}^{n}[a_i,a_i+\alpha]$, de diámetro $\alpha\sqrt{n}$</p>
+      <div class="completo">
+Dado $\alpha&gt;0$, un cubo de arista $\alpha$ es un producto cartesiano \[ C=\prod_{i=1}^{n}[a_i,a_i+\alpha]. \] Su diámetro es $\alpha\sqrt{n}$.
+      </div>
+    </article>
+
+    <article id="cubos" data-tipo="propiedad" data-pagina="7">
+      <h3>Descomposición en cubos</h3>
+      <p class="corto">$\R^n=\bigcup_{m\in\Z^n}C_m$, cubos de arista $\alpha$; un $X$ acotado solo toca un número finito</p>
+      <div class="completo">
+Dado $\alpha&gt;0$, para cada $m=(m_1,\dots,m_n)\in\Z^n$ sea $C_m=\prod_{i=1}^{n}[m_i\alpha,(m_i+1)\alpha]$. Entonces \[ \R^n=\bigcup_{m\in\Z^n}C_m. \] Si $X\subset\R^n$ es acotado, solo un número finito de las intersecciones $X\cap C_m$ es no vacío.
+      </div>
+    </article>
+
+    <article id="lema-1-1" data-tipo="lema" data-numero="1" data-pagina="7">
+      <h3></h3>
+      <p class="corto">$K$ compacto, $\varepsilon&gt;0$ $\Rightarrow$ $K=K_1\cup\cdots\cup K_k$, con cada $K_i$ compacto de diámetro $\leq\varepsilon$</p>
+      <div class="completo">
+Sea $K\subset\R^n$ compacto. Para todo $\varepsilon&gt;0$ existe una descomposición $K=K_1\cup\cdots\cup K_k$ donde cada $K_i$ es compacto y tiene diámetro $\leq\varepsilon$.
+      </div>
+    </article>
+  </section>
+  <section data-seccion="1.7">
+    <h2>Aplicaciones continuas</h2>
+
+    <article id="coordenadas" data-tipo="definicion" data-pagina="8">
+      <h3>Funciones coordenadas</h3>
+      <p class="corto">*Coordenadas:* $f=(f_1,\dots,f_n)$, con $f_i\colon X\to\R$</p>
+      <div class="completo">
+Sea $f\colon X\to\R^n$ con $X\subset\R^m$. Las funciones coordenadas de $f$ son las funciones reales $f_1,\dots,f_n\colon X\to\R$ tales que $f(x)=(f_1(x),\dots,f_n(x))$ para todo $x\in X$. Se escribe $f=(f_1,\dots,f_n)$.
+      </div>
+    </article>
+
+    <article id="continua-punto" data-tipo="definicion" data-pagina="8">
+      <h3>Continuidad en un punto</h3>
+      <p class="corto">*Continua en $a$:* para todo $\varepsilon&gt;0$ existe $\delta&gt;0$ con\\ $x\in X$, $|x-a|&lt;\delta$ $\Rightarrow$ $|f(x)-f(a)|&lt;\varepsilon$</p>
+      <div class="completo">
+$f\colon X\to\R^n$ es continua en el punto $a\in X$ cuando para cada $\varepsilon&gt;0$ existe $\delta&gt;0$ tal que \[ x\in X,\ |x-a|&lt;\delta\ \Rightarrow\ |f(x)-f(a)|&lt;\varepsilon. \] En términos de bolas, $f(B(a;\delta)\cap X)\subset B(f(a);\varepsilon)$. La continuidad en $a$ no depende de las normas que se utilicen.
+      </div>
+    </article>
+
+    <article id="continua" data-tipo="definicion" data-pagina="8">
+      <h3>Aplicación continua</h3>
+      <p class="corto">*Continua en $X$:* lo es en todo $a\in X$</p>
+      <div class="completo">
+$f\colon X\to\R^n$ es continua en $X$ cuando lo es en todos los puntos $a\in X$.
+      </div>
+    </article>
+
+    <article id="teorema-1-14" data-tipo="teorema" data-numero="14" data-pagina="8">
+      <h3></h3>
+      <p class="corto">$f$ continua en $a$ y $g$ continua en $f(a)$ $\Rightarrow$ $g\circ f$ continua en $a$</p>
+      <div class="completo">
+Sean $X\subset\R^m$, $Y\subset\R^n$, $f\colon X\to\R^n$ con $f(X)\subset Y$, y $g\colon Y\to\R^p$. Si $f$ es continua en $a\in X$ y $g$ es continua en $f(a)$, entonces $g\circ f\colon X\to\R^p$ es continua en $a$. Es decir, la compuesta de dos aplicaciones continuas es continua.
+      </div>
+    </article>
+
+    <article id="teorema-1-15" data-tipo="teorema" data-numero="15" data-pagina="8">
+      <h3></h3>
+      <p class="corto">$f$ continua en $a$:\\ (a) $\Leftrightarrow$ $x_k\to a$ en $X$ implica $f(x_k)\to f(a)$\\ (b) $\Leftrightarrow$ cada $f_1,\dots,f_n$ es continua en $a$</p>
+      <div class="completo">
+\begin{enumerate}[label=(\alph*)]
+  \item $f\colon X\to\R^n$ es continua en $a\in X$ si, y solo si, para toda sucesión de puntos $x_k\in X$ con $\lim x_k=a$ se tiene $\lim f(x_k)=f(a)$.
+  \item $f$ es continua en $a$ si, y solo si, sus funciones coordenadas $f_1,\dots,f_n\colon X\to\R$ son continuas en $a$.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="teorema-1-16" data-tipo="teorema" data-numero="16" data-pagina="8">
+      <h3></h3>
+      <p class="corto">$f,g,\alpha$ continuas en $a$ $\Rightarrow$ también $f+g$, $\langle f,g\rangle$, $|f|$ y $\alpha f$</p>
+      <div class="completo">
+Sea $X\subset\R^m$. Si las aplicaciones $f,g\colon X\to\R^n$ y $\alpha\colon X\to\R$ son continuas en el punto $a\in X$, también son continuas en ese punto las aplicaciones $f+g\colon X\to\R^n$, $\langle f,g\rangle\colon X\to\R$, $|f|\colon X\to\R$ y $\alpha f\colon X\to\R^n$, definidas por \[ (f+g)(x)=f(x)+g(x),\quad \langle f,g\rangle(x)=\langle f(x),g(x)\rangle, \] \[ |f|(x)=|f(x)|,\quad (\alpha f)(x)=\alpha(x)\cdot f(x). \]
+      </div>
+    </article>
+
+    <article id="teorema-1-17" data-tipo="teorema" data-numero="17" data-pagina="8">
+      <h3></h3>
+      <p class="corto">$f$ continua y $K$ compacto $\Rightarrow$ $f(K)$ compacto</p>
+      <div class="completo">
+La imagen $f(K)$ de un compacto $K\subset X$ por una aplicación continua $f\colon X\to\R^n$ es también un conjunto compacto.
+      </div>
+    </article>
+
+    <article id="corolario-1-3" data-tipo="corolario" data-numero="3" data-pagina="8">
+      <h3>Weierstrass</h3>
+      <p class="corto">$f\colon K\to\R$ continua, $K$ compacto $\Rightarrow$ existen $x_0,x_1\in K$ con $f(x_0)\leq f(x)\leq f(x_1)$</p>
+      <div class="completo">
+Sea $K\subset\R^m$ compacto. Si $f\colon K\to\R$ es una función real continua, entonces existen $x_0,x_1\in K$ tales que $f(x_0)\leq f(x)\leq f(x_1)$ para todo $x\in K$.
+      </div>
+    </article>
+
+    <article id="teorema-1-18" data-tipo="teorema" data-numero="18" data-pagina="8">
+      <h3></h3>
+      <p class="corto">$f$ continua $\Leftrightarrow$ $f^{-1}(A)$ es abierto en $X$ para todo abierto $A$</p>
+      <div class="completo">
+Sea $X\subset\R^m$. $f\colon X\to\R^n$ es continua si, y solo si, la imagen inversa $f^{-1}(A)$ de todo abierto $A\subset\R^n$ es un subconjunto abierto en $X$.
+      </div>
+    </article>
+
+    <article id="teorema-1-19" data-tipo="teorema" data-numero="19" data-pagina="8">
+      <h3></h3>
+      <p class="corto">$f$ continua $\Leftrightarrow$ $f^{-1}(F)$ es cerrado en $X$ para todo cerrado $F$</p>
+      <div class="completo">
+Sea $X\subset\R^m$. $f\colon X\to\R^n$ es continua si, y solo si, la imagen inversa $f^{-1}(F)$ de todo cerrado $F\subset\R^n$ es un subconjunto cerrado en $X$.
+      </div>
+    </article>
+
+    <article id="continua-obs" data-tipo="observacion" data-pagina="8">
+      <h3>Teoremas 18 y 19</h3>
+      <p class="corto">Lo mismo vale para $f\colon X\to Y$, con abiertos (cerrados) en $Y$</p>
+      <div class="completo">
+$f\colon X\to Y$ es continua si, y solo si, la imagen inversa por $f$ de todo subconjunto abierto (resp. cerrado) en $Y$ es abierto (resp. cerrado) en $X$.
+      </div>
+    </article>
+
+    <article id="corolario-1-4" data-tipo="corolario" data-numero="4" data-pagina="8">
+      <h3></h3>
+      <p class="corto">$X$ abierto (cerrado): $f$ continua $\Leftrightarrow$ la imagen inversa de todo abierto (cerrado) de $\R^n$ es abierta (cerrada) en $\R^m$</p>
+      <div class="completo">
+Sea $X\subset\R^m$ abierto (resp. cerrado). Para que $f\colon X\to\R^n$ sea continua es necesario y suficiente que la imagen inversa por $f$ de todo abierto (resp. cerrado) de $\R^n$ sea un conjunto abierto (resp. cerrado) en $\R^m$.
+      </div>
+    </article>
+
+    <article id="corolario-1-5" data-tipo="corolario" data-numero="5" data-pagina="8">
+      <h3></h3>
+      <p class="corto">$f,g$ continuas en $X$: $\{f&lt;g\}$ es abierto en $X$;\\ $\{f\leq g\}$ y $\{f=g\}$ son cerrados en $X$</p>
+      <div class="completo">
+Sean $f,g\colon X\to\R$ continuas en $X\subset\R^m$. El conjunto $A=\{x\in X;\ f(x)&lt;g(x)\}$ es abierto en $X$, mientras que $F=\{x\in X;\ f(x)\leq g(x)\}$ y $G=\{x\in X;\ f(x)=g(x)\}$ son cerrados en $X$.
+      </div>
+    </article>
+
+    <article id="corolario-5-caso" data-tipo="propiedad" data-pagina="9">
+      <h3>Caso particular del Corolario 5</h3>
+      <p class="corto">Con $g=c$: $\{f&lt;c\}$ abierto; $\{f\leq c\}$ y $\{f=c\}$ cerrados en $X$</p>
+      <div class="completo">
+Con $g$ constante igual a $c$: $\{x\in X;\ f(x)&lt;c\}$ es abierto en $X$; las soluciones de $f(x)\leq c$ y las de $f(x)=c$ forman conjuntos cerrados en $X$.
+      </div>
+    </article>
+
+    <article id="teorema-1-20" data-tipo="teorema" data-numero="20" data-pagina="9">
+      <h3></h3>
+      <p class="corto">$\varphi\colon K\to\R^n$ continua, $K$ compacto, $L=\varphi(K)$:\\ $f\colon L\to\R^p$ continua $\Leftrightarrow$ $f\circ\varphi$ continua</p>
+      <div class="completo">
+Sean $\varphi\colon K\to\R^n$ continua en el compacto $K\subset\R^m$ y $L=\varphi(K)$ su imagen (compacta). Para que una aplicación $f\colon L\to\R^p$ sea continua es necesario y suficiente que $f\circ\varphi\colon K\to\R^p$ sea continua.
+      </div>
+    </article>
+
+    <article id="imagenes-inversas" data-tipo="observacion" data-pagina="9">
+      <h3>Imágenes inversas</h3>
+      <p class="corto">$\varphi[\varphi^{-1}(Z)]\subset Z$; es igual si $\varphi$ es sobreyectiva</p>
+      <div class="completo">
+Dada $\varphi\colon K\to L$ y $Z\subset L$, siempre $\varphi[\varphi^{-1}(Z)]\subset Z$. Si $\varphi$ es sobreyectiva, $\varphi[\varphi^{-1}(Z)]=Z$.
+      </div>
+    </article>
+  </section>
+  <h1>Capítulo 2. Caminos en $\R^n$</h1>
+  <section data-seccion="2.1">
+    <h2>Caminos diferenciables</h2>
+
+    <article id="camino" data-tipo="definicion" data-pagina="10">
+      <h3>Camino</h3>
+      <p class="corto">*Camino:* $f\colon I\to\R^n$ continua, $I$ intervalo</p>
+      <div class="completo">
+Un camino en $\R^n$ es una aplicación continua $f\colon I\to\R^n$ cuyo dominio $I$ es un intervalo de la recta. Se escribe $f(t)=(f_1(t),\dots,f_n(t))$, con $f_1,\dots,f_n\colon I\to\R$ continuas.
+      </div>
+    </article>
+
+    <article id="velocidad" data-tipo="definicion" data-pagina="10">
+      <h3>Camino diferenciable y vector velocidad</h3>
+      <p class="corto">*Vector velocidad:*\\ $f'(t_0)=\lim_{h\to0}\frac{f(t_0+h)-f(t_0)}{h}$</p>
+      <div class="completo">
+El camino $f\colon I\to\R^n$ es diferenciable en el punto $t_0\in I$ cuando existe el límite \[ f'(t_0)=\lim_{h\to0}\frac{f(t_0+h)-f(t_0)}{h}, \] llamado derivada o vector velocidad de $f$ en $t_0$. Es diferenciable en $I$ cuando lo es en todos los puntos de $I$.
+      </div>
+    </article>
+
+    <article id="derivada-coordenadas" data-tipo="propiedad" data-pagina="10">
+      <h3>Derivada por coordenadas</h3>
+      <p class="corto">$f'(t_0)=(f_1'(t_0),\dots,f_n'(t_0))$</p>
+      <div class="completo">
+$f$ es diferenciable en $t_0$ si, y solo si, lo son sus funciones coordenadas. En ese caso, $f'(t_0)=(f_1'(t_0),\dots,f_n'(t_0))$.
+      </div>
+    </article>
+
+    <article id="clase" data-tipo="definicion" data-pagina="10">
+      <h3>Caminos de clase $C^1$ y $C^k$</h3>
+      <p class="corto">*$f\in C^1$:* $f'$ existe y es continua\\ *$f\in C^k$:* $f'\in C^{k-1}$\\ *$f\in C^\infty$:* $f\in C^k$ para todo $k$</p>
+      <div class="completo">
+$f$ es de clase $C^1$ cuando es diferenciable y $f'\colon I\to\R^n$ es continua. Para $k&gt;1$, es de clase $C^k$ cuando es diferenciable y $f'$ es de clase $C^{k-1}$. Es de clase $C^\infty$ cuando es de clase $C^k$ para todo $k\in\N$.
+      </div>
+    </article>
+
+    <article id="clase-coordenadas" data-tipo="propiedad" data-pagina="10">
+      <h3>Clase $C^k$ por coordenadas</h3>
+      <p class="corto">$f\in C^k$ $\Leftrightarrow$ cada coordenada es $C^k$</p>
+      <div class="completo">
+$f\in C^k$ si, y solo si, cada una de sus funciones coordenadas es de clase $C^k$.
+      </div>
+    </article>
+
+    <article id="tangente" data-tipo="definicion" data-pagina="10">
+      <h3>Recta tangente</h3>
+      <p class="corto">*Recta tangente* si $f'(t_0)\neq0$:\\ $\{f(t_0)+\alpha\cdot f'(t_0);\ \alpha\in\R\}$</p>
+      <div class="completo">
+Si $f'(t_0)\neq0$, la recta tangente al camino $f$ en $t_0$ es $\{f(t_0)+\alpha\cdot f'(t_0);\ \alpha\in\R\}$. Es el límite, cuando $h\to0$, de la secante que pasa por $f(t_0)$ y $f(t_0+h)$.
+      </div>
+    </article>
+
+    <article id="laterales" data-tipo="definicion" data-pagina="10">
+      <h3>Derivadas laterales</h3>
+      <p class="corto">*Derivada por la derecha:*\\ $f'_+(t_0)=\lim_{h\to0^+}\frac{f(t_0+h)-f(t_0)}{h}$\\ *Por la izquierda:* $f'_-(t_0)$, análoga</p>
+      <div class="completo">
+Si $t_0$ no es el extremo superior de $I$, la derivada por la derecha de $f$ en $t_0$ es \[ f'_+(t_0)=\lim_{h\to0^+}\frac{f(t_0+h)-f(t_0)}{h}. \] De modo análogo se define la derivada por la izquierda $f'_-(t_0)$, si $t_0$ no es el extremo inferior de $I$.
+      </div>
+    </article>
+
+    <article id="laterales-iguales" data-tipo="propiedad" data-pagina="10">
+      <h3>Diferenciabilidad y derivadas laterales</h3>
+      <p class="corto">$t_0$ interior: diferenciable $\Leftrightarrow$ existen y son iguales $f'_+(t_0)$ y $f'_-(t_0)$</p>
+      <div class="completo">
+Si $t_0$ es interior a $I$, $f$ es diferenciable en $t_0$ si, y solo si, existen y son iguales $f'_+(t_0)$ y $f'_-(t_0)$.
+      </div>
+    </article>
+  </section>
+  <section data-seccion="2.2">
+    <h2>Cálculo diferencial de caminos</h2>
+
+    <article id="reglas" data-tipo="propiedad" data-pagina="10">
+      <h3>Reglas de derivación</h3>
+      <p class="corto">(1) $(f+g)'=f'+g'$\\ (2) $(\alpha f)'=\alpha'\cdot f+\alpha\cdot f'$\\ (3) $\langle f,g\rangle'=\langle f',g\rangle+\langle f,g'\rangle$\\ (4) $|f|'=\frac{\langle f,f'\rangle}{|f|}$, si $f(t_0)\neq0$</p>
+      <div class="completo">
+Sean $f,g\colon I\to\R^n$ caminos y $\alpha\colon I\to\R$ una función real, diferenciables en $t_0\in I$. Entonces $f+g$, $\alpha f$, $\langle f,g\rangle$ y, si $f(t_0)\neq0$, $|f|$ son diferenciables en $t_0$, y valen: \begin{enumerate}[label=(\arabic*)]
+  \item $(f+g)'(t_0)=f'(t_0)+g'(t_0)$;
+  \item $(\alpha f)'(t_0)=\alpha'(t_0)\cdot f(t_0)+\alpha(t_0)\cdot f'(t_0)$;
+  \item $\langle f,g\rangle'(t_0)=\langle f'(t_0),g(t_0)\rangle+\langle f(t_0),g'(t_0)\rangle$;
+  \item $|f|'(t_0)=\dfrac{\langle f(t_0),f'(t_0)\rangle}{|f(t_0)|}$.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="perpendicular" data-tipo="propiedad" data-pagina="11">
+      <h3>Norma constante y velocidad perpendicular</h3>
+      <p class="corto">$|f|$ constante $\Leftrightarrow$ $\langle f(t),f'(t)\rangle=0$ para todo $t$</p>
+      <div class="completo">
+Sea $f\colon I\to\R^n$ un camino diferenciable. $|f|$ es constante si, y solo si, $\langle f(t),f'(t)\rangle=0$ para todo $t\in I$.
+      </div>
+    </article>
+
+    <article id="teorema-2-1" data-tipo="teorema" data-numero="1" data-pagina="11">
+      <h3>Desigualdad del Valor Medio</h3>
+      <p class="corto">$|f'(t)|\leq M$ en $(a,b)$ $\Rightarrow$\\ $|f(b)-f(a)|\leq M\cdot(b-a)$</p>
+      <div class="completo">
+Sea $f\colon[a,b]\to\R^n$ un camino, diferenciable en el intervalo abierto $(a,b)$, con $|f'(t)|\leq M$ para todo $t\in(a,b)$. Entonces $|f(b)-f(a)|\leq M\cdot(b-a)$.
+      </div>
+    </article>
+
+    <article id="corolario-2-1" data-tipo="corolario" data-numero="1" data-pagina="11">
+      <h3></h3>
+      <p class="corto">$f'=0$ en $(a,b)$ $\Rightarrow$ $f$ constante</p>
+      <div class="completo">
+Si el camino $f\colon[a,b]\to\R^n$ tiene derivada nula en todos los puntos de $(a,b)$, entonces es constante.
+      </div>
+    </article>
+
+    <article id="teorema-2-2" data-tipo="teorema" data-numero="2" data-pagina="11">
+      <h3>Regla de la Cadena</h3>
+      <p class="corto">$(f\circ\varphi)'(a)=\varphi'(a)\cdot f'(b)$, con $b=\varphi(a)$</p>
+      <div class="completo">
+Sean $\varphi\colon I\to J$ diferenciable en el punto $a\in I$ y $f\colon J\to\R^n$ un camino diferenciable en el punto $b=\varphi(a)$. Entonces el camino $f\circ\varphi\colon I\to\R^n$ es diferenciable en el punto $a$, con \[ (f\circ\varphi)'(a)=\varphi'(a)\cdot f'(b). \]
+      </div>
+    </article>
+  </section>
+  <section data-seccion="2.3">
+    <h2>La integral de un camino</h2>
+
+    <article id="particion" data-tipo="definicion" data-pagina="11">
+      <h3>Partición y su norma</h3>
+      <p class="corto">*Partición:* $P=\{t_0&lt;t_1&lt;\cdots&lt;t_k\}$, $t_0=a$, $t_k=b$\\ *Norma:* $|P|=\max(t_i-t_{i-1})$\\ *$Q$ refina a $P$:* $P\subset Q$</p>
+      <div class="completo">
+Una partición de $[a,b]$ es un conjunto finito $P=\{t_0&lt;t_1&lt;\cdots&lt;t_k\}$ con $t_0=a$ y $t_k=b$. Su norma es $|P|=\max\{t_i-t_{i-1};\ i=1,\dots,k\}$. Otra partición $Q$ refina a $P$ cuando $P\subset Q$.
+      </div>
+    </article>
+
+    <article id="punteada" data-tipo="definicion" data-pagina="11">
+      <h3>Partición punteada</h3>
+      <p class="corto">*Punteada:* $P^*=(P,\xi)$, con $t_{i-1}\leq\xi_i&lt;t_i$</p>
+      <div class="completo">
+Una partición punteada de $[a,b]$ es un par $P^*=(P,\xi)$, donde $\xi=\{\xi_1,\dots,\xi_k\}$ con $t_{i-1}\leq\xi_i&lt;t_i$, $1\leq i\leq k$.
+      </div>
+    </article>
+
+    <article id="riemann" data-tipo="definicion" data-pagina="11">
+      <h3>Suma de Riemann</h3>
+      <p class="corto">*Suma de Riemann:*\\ $\sum(f;P^*)=\sum_{i=1}^{k}f(\xi_i)(t_i-t_{i-1})$</p>
+      <div class="completo">
+Dados un camino $f\colon[a,b]\to\R^n$ y una partición punteada $P^*=(P,\xi)$ de $[a,b]$, la suma de Riemann de $f$ asociada a $P^*$ es \[ \sum(f;P^*)=\sum_{i=1}^{k}f(\xi_i)(t_i-t_{i-1}). \]
+      </div>
+    </article>
+
+    <article id="riemann-limite" data-tipo="definicion" data-pagina="11">
+      <h3>Límite de las sumas de Riemann</h3>
+      <p class="corto">*$v=\lim_{|P|\to0}\sum(f;P^*)$:* para todo $\varepsilon&gt;0$ hay $\delta&gt;0$ con $|P|&lt;\delta$ $\Rightarrow$ $|v-\sum(f;P^*)|&lt;\varepsilon$</p>
+      <div class="completo">
+Se escribe $v=\lim_{|P|\to0}\sum(f;P^*)$, con $v\in\R^n$, cuando para todo $\varepsilon&gt;0$ existe $\delta&gt;0$ tal que \[ |P|&lt;\delta\ \Rightarrow\ \left|v-\sum(f;P^*)\right|&lt;\varepsilon, \] cualquiera que sea la manera de puntear $P$.
+      </div>
+    </article>
+
+    <article id="integral" data-tipo="definicion" data-pagina="11">
+      <h3>Integral de un camino</h3>
+      <p class="corto">*Integral:* $\int_a^bf(t)\,dt=\lim_{|P|\to0}\sum(f;P^*)$\\ $=\left(\int_a^bf_1(t)\,dt,\dots,\int_a^bf_n(t)\,dt\right)$</p>
+      <div class="completo">
+La integral de un camino $f\colon[a,b]\to\R^n$ es \[ \int_a^bf(t)\,dt=\lim_{|P|\to0}\sum(f;P^*)=\left(\int_a^bf_1(t)\,dt,\dots,\int_a^bf_n(t)\,dt\right). \]
+      </div>
+    </article>
+
+    <article id="integral-propiedades" data-tipo="propiedad" data-pagina="11">
+      <h3>Propiedades de la integral</h3>
+      <p class="corto">(1) La integral es lineal\\ (2) $\left|\int_a^bf(t)\,dt\right|\leq\int_a^b|f(t)|\,dt$\\ (3) $|f|\leq M$ $\Rightarrow$ $\left|\int_a^bf(t)\,dt\right|\leq M\cdot(b-a)$</p>
+      <div class="completo">
+Sean $f,g\colon[a,b]\to\R^n$ caminos y $\alpha,\beta\in\R$. \begin{enumerate}[label=(\arabic*)]
+  \item $\int_a^b[\alpha f(t)+\beta g(t)]\,dt$ $=\alpha\int_a^bf(t)\,dt+\beta\int_a^bg(t)\,dt$.
+  \item $\left|\int_a^bf(t)\,dt\right|\leq\int_a^b|f(t)|\,dt$.
+  \item Si $|f(t)|\leq M$ para todo $t\in[a,b]$, entonces $\left|\int_a^bf(t)\,dt\right|\leq M\cdot(b-a)$.
+\end{enumerate}
+      </div>
+    </article>
+
+    <article id="teorema-2-3" data-tipo="teorema" data-numero="3" data-pagina="12">
+      <h3>Teorema Fundamental del Cálculo para caminos</h3>
+      <p class="corto">$f\in C^1$ $\Rightarrow$ $\int_a^bf'(t)\,dt=f(b)-f(a)$</p>
+      <div class="completo">
+Si $f\colon[a,b]\to\R^n$ es un camino de clase $C^1$, entonces \[ \int_a^bf'(t)\,dt=f(b)-f(a). \]
+      </div>
+    </article>
+
+    <article id="cambio-variable" data-tipo="teorema" data-pagina="12">
+      <h3>Cambio de Variable</h3>
+      <p class="corto">Si $\varphi\in C^1$: $\int_{\varphi(c)}^{\varphi(d)}f(t)\,dt=\int_c^df(\varphi(t))\,\varphi'(t)\,dt$</p>
+      <div class="completo">
+Si $\varphi\colon[c,d]\to[a,b]$ es de clase $C^1$ y $f\colon[a,b]\to\R^n$ es un camino, entonces \[ \int_{\varphi(c)}^{\varphi(d)}f(t)\,dt=\int_c^df(\varphi(t))\,\varphi'(t)\,dt. \]
+      </div>
+    </article>
+
+    <article id="fundamental-otra" data-tipo="propiedad" data-pagina="12">
+      <h3>Otra forma del Teorema Fundamental</h3>
+      <p class="corto">$f\in C^1$: $f(a+h)-f(a)=h\cdot\int_0^1f'(a+th)\,dt$</p>
+      <div class="completo">
+Si $f\colon[a,a+h]\to\R^n$ es un camino de clase $C^1$, entonces \[ f(a+h)-f(a)=h\cdot\int_0^1f'(a+th)\,dt. \]
+      </div>
+    </article>
+
+    <article id="uniforme" data-tipo="definicion" data-pagina="12">
+      <h3>Camino uniformemente diferenciable</h3>
+      <p class="corto">*Uniformemente diferenciable:* un mismo $\delta$ sirve para todo $t\in I$:\\ $0&lt;|h|&lt;\delta$ $\Rightarrow$ $|f(t+h)-f(t)-f'(t)\cdot h|&lt;\varepsilon|h|$</p>
+      <div class="completo">
+Un camino $f\colon I\to\R^n$ es uniformemente diferenciable cuando para todo $t\in I$ existe un vector $f'(t)\in\R^n$ con la siguiente propiedad: dado cualquier $\varepsilon&gt;0$, existe $\delta&gt;0$ tal que $0&lt;|h|&lt;\delta$ y $t+h\in I$ implican \[ |f(t+h)-f(t)-f'(t)\cdot h|&lt;\varepsilon|h| \] para cualquier $t\in I$.
+      </div>
+    </article>
+
+    <article id="teorema-2-4" data-tipo="teorema" data-numero="4" data-pagina="12">
+      <h3>Diferenciabilidad Uniforme</h3>
+      <p class="corto">$f\in C^1$ en $[a,b]$ $\Rightarrow$ uniformemente diferenciable</p>
+      <div class="completo">
+Todo camino $f\colon[a,b]\to\R^n$ de clase $C^1$ en el intervalo compacto $[a,b]$ es uniformemente diferenciable.
+      </div>
+    </article>
+
+    <article id="uniforme-reciproca" data-tipo="propiedad" data-pagina="12">
+      <h3>Recíproca del Teorema 4</h3>
+      <p class="corto">Recíproca: uniformemente diferenciable en $[a,b]$ $\Rightarrow$ $f\in C^1$</p>
+      <div class="completo">
+Todo camino $f\colon[a,b]\to\R^n$ uniformemente diferenciable es de clase $C^1$.
+      </div>
+    </article>
+  </section>
+  <section data-seccion="2.4">
+    <h2>Caminos rectificables</h2>
+
+    <article id="poligonal" data-tipo="definicion" data-pagina="12">
+      <h3>Longitud de la poligonal inscrita</h3>
+      <p class="corto">*Longitud de la poligonal:*\\ $l(f;P)=\sum_{i=1}^{k}|f(t_i)-f(t_{i-1})|$</p>
+      <div class="completo">
+Dado un camino $f\colon[a,b]\to\R^n$, cada partición $P=\{a=t_0&lt;\cdots&lt;t_k=b\}$ de $[a,b]$ determina la poligonal de vértices $f(t_0),f(t_1),\dots,f(t_k)$, inscrita en la imagen de $f$, cuya longitud es \[ l(f;P)=\sum_{i=1}^{k}|f(t_i)-f(t_{i-1})|. \] También se escribe $l(P)$.
+      </div>
+    </article>
+
+    <article id="rectificable" data-tipo="definicion" data-pagina="12">
+      <h3>Camino rectificable y su longitud</h3>
+      <p class="corto">*Rectificable:* los $l(P)$ están acotados\\ *Longitud:* $l(f)=\sup_{P}l(P)$</p>
+      <div class="completo">
+Un camino $f\colon[a,b]\to\R^n$ es rectificable cuando el conjunto de los números $l(P)$, para todas las particiones $P$ de $[a,b]$, es acotado. El supremo de ese conjunto es la longitud del camino $f$: \[ l(f)=\sup_{P}l(f;P)=\sup_{P}l(P). \]
+      </div>
+    </article>
+
+    <article id="refinar" data-tipo="propiedad" data-pagina="12">
+      <h3>Refinar no disminuye la longitud</h3>
+      <p class="corto">$P\subset Q$ $\Rightarrow$ $l(P)\leq l(Q)$</p>
+      <div class="completo">
+Si la partición $Q$ refina a la partición $P$, entonces $l(P)\leq l(Q)$.
+      </div>
+    </article>
+
+    <article id="longitud-limite" data-tipo="definicion" data-pagina="12">
+      <h3>Límite de $l(P)$</h3>
+      <p class="corto">*$\lim_{|P|\to0}l(P)=A$:* para todo $\varepsilon&gt;0$ hay $\delta&gt;0$ con $|P|&lt;\delta$ $\Rightarrow$ $|l(P)-A|&lt;\varepsilon$</p>
+      <div class="completo">
+$\lim_{|P|\to0}l(P)=A$ cuando para todo $\varepsilon&gt;0$ existe $\delta&gt;0$ tal que $|P|&lt;\delta$ implica $|l(P)-A|&lt;\varepsilon$.
+      </div>
+    </article>
+
+    <article id="teorema-2-5" data-tipo="teorema" data-numero="5" data-pagina="12">
+      <h3></h3>
+      <p class="corto">$\lim_{|P|\to0}l(P)=A$ $\Rightarrow$ $f$ rectificable y $l(f)=A$</p>
+      <div class="completo">
+Si $\lim_{|P|\to0}l(P)=A$, entonces $A=\sup_{P}l(P)$; es decir, el camino $f\colon[a,b]\to\R^n$ es rectificable y $l(f)=A$.
+      </div>
+    </article>
+
+    <article id="longitud-reciproca" data-tipo="propiedad" data-pagina="13">
+      <h3>Recíproca del Teorema 5</h3>
+      <p class="corto">Recíproca: $f$ rectificable $\Rightarrow$ $l(f)=\lim_{|P|\to0}l(P)$</p>
+      <div class="completo">
+Si $f$ es rectificable, entonces $l(f)=\lim_{|P|\to0}l(P)$.
+      </div>
+    </article>
+
+    <article id="teorema-2-6" data-tipo="teorema" data-numero="6" data-pagina="13">
+      <h3></h3>
+      <p class="corto">$f\in C^1$ $\Rightarrow$ rectificable y $l(f)=\int_a^b|f'(t)|\,dt$</p>
+      <div class="completo">
+Todo camino $f\colon[a,b]\to\R^n$ de clase $C^1$ es rectificable y \[ l(f)=\int_a^b|f'(t)|\,dt. \]
+      </div>
+    </article>
+
+    <article id="reparametrizacion" data-tipo="definicion" data-pagina="13">
+      <h3>Reparametrización</h3>
+      <p class="corto">*Reparametrización:* $f\circ\varphi$, con $\varphi\colon[c,d]\to[a,b]$ de clase $C^1$, $\varphi(c)=a$, $\varphi(d)=b$ y $\varphi'\geq0$</p>
+      <div class="completo">
+Una reparametrización de $f\colon[a,b]\to\R^n$ es un camino $f\circ\varphi\colon[c,d]\to\R^n$, donde $\varphi\colon[c,d]\to[a,b]$ es de clase $C^1$, $\varphi(c)=a$, $\varphi(d)=b$ y $\varphi'(u)\geq0$ para todo $u\in[c,d]$.
+      </div>
+    </article>
+
+    <article id="corolario-2-2" data-tipo="corolario" data-numero="2" data-pagina="13">
+      <h3></h3>
+      <p class="corto">Si $f\in C^1$, $f$ y $f\circ\varphi$ tienen la misma longitud</p>
+      <div class="completo">
+Un camino $f\colon[a,b]\to\R^n$ de clase $C^1$ y cualquier reparametrización suya $f\circ\varphi\colon[c,d]\to\R^n$ tienen la misma longitud.
+      </div>
+    </article>
+
+    <article id="regular" data-tipo="definicion" data-pagina="13">
+      <h3>Camino regular</h3>
+      <p class="corto">*Regular:* $f\in C^1$ y $f'(t)\neq0$ para todo $t$</p>
+      <div class="completo">
+Un camino $f\colon[a,b]\to\R^n$ de clase $C^1$ es regular cuando $f'(t)\neq0$ para todo $t\in[a,b]$.
+      </div>
+    </article>
+
+    <article id="arco" data-tipo="definicion" data-pagina="13">
+      <h3>Reparametrización por longitud de arco</h3>
+      <p class="corto">*Por longitud de arco:* $g=f\circ\varphi^{-1}$, con $f$ regular y $\varphi(t)=\int_a^t|f'(u)|\,du$</p>
+      <div class="completo">
+Sea $f\colon[a,b]\to\R^n$ un camino regular con $l(f)=L$, y sea $\varphi\colon[a,b]\to[0,L]$ definida por \[ \varphi(t)=\int_a^t|f'(u)|\,du. \] La reparametrización de $f$ por longitud de arco es $g=f\circ\varphi^{-1}\colon[0,L]\to\R^n$.
+      </div>
+    </article>
+
+    <article id="arco-propiedades" data-tipo="propiedad" data-pagina="13">
+      <h3>Propiedades de la longitud de arco</h3>
+      <p class="corto">Si $s=\varphi(t)$: $g'(s)=\frac{f'(t)}{|f'(t)|}$, así que $|g'(s)|=1$ y $l(g|[0,s])=s$</p>
+      <div class="completo">
+Con la notación anterior, $\varphi$ es una biyección de clase $C^1$ cuya inversa también es de clase $C^1$, y para todo $s=\varphi(t)\in[0,L]$ se tiene \[ (\varphi^{-1})'(s)=\frac{1}{|f'(t)|},\qquad g'(s)=\frac{f'(t)}{|f'(t)|}. \] Luego $|g'(s)|=1$ y $l(g|[0,s])=s$ para todo $s\in[0,L]$.
+      </div>
+    </article>
+  </section>
